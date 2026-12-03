@@ -185,19 +185,17 @@ fn gemini_frontier_prices_follow_december_cutoffs() {
                 let (_, info) = service
                     .get_model_info_for_provider_at(provider, model, time)
                     .unwrap();
-                assert_eq!(
-                    info.extra["cache_read_input_token_cost"],
-                    serde_json::json!(cache)
-                );
-                assert_eq!(
-                    info.extra["input_cost_per_token_priority"],
-                    serde_json::json!(priority)
-                );
-                if provider == "vertex_ai" {
-                    assert_eq!(
-                        info.extra["input_cost_per_audio_token_priority"],
-                        serde_json::json!(priority)
+                let assert_rate = |field: &str, expected: f64| {
+                    let rate = info.extra[field].as_f64().expect("numeric rate");
+                    assert!(
+                        (rate - expected).abs() < 1e-15,
+                        "{provider}/{model} {field}: {rate} vs {expected}"
                     );
+                };
+                assert_rate("cache_read_input_token_cost", cache);
+                assert_rate("input_cost_per_token_priority", priority);
+                if provider == "vertex_ai" {
+                    assert_rate("input_cost_per_audio_token_priority", priority);
                 }
             }
             let (resolved, historical) = service
