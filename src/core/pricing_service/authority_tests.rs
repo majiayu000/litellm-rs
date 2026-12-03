@@ -159,6 +159,97 @@ fn gemini_flash_schedule_preserves_explicit_custom_pricing() {
 }
 
 #[test]
+fn gemini_frontier_prices_follow_december_cutoffs() {
+    use chrono::TimeZone;
+
+    let service = PricingService::with_embedded_default().expect("embedded catalog");
+    let before = Utc.with_ymd_and_hms(2026, 11, 30, 23, 59, 59).unwrap();
+    let after = Utc.with_ymd_and_hms(2026, 12, 1, 0, 0, 0).unwrap();
+    let redirect = Utc.with_ymd_and_hms(2026, 12, 15, 0, 0, 0).unwrap();
+    let usage = PricingUsage::new(100_000, 10_000);
+
+    for provider in ["gemini", "vertex_ai"] {
+        for model in ["gemini-4-argon", "gemini-4-carbon"] {
+            for (time, expected, cache, priority) in [
+                (before, 0.30, 1e-7, 3.6e-6),
+                (after, 0.60, 2e-7, 7.2e-6),
+                (redirect, 0.60, 2e-7, 7.2e-6),
+            ] {
+                let actual = service
+                    .calculate_loaded_usage_cost_for_provider_at(provider, model, &usage, time)
+                    .unwrap();
+                assert!(
+                    (actual.total_cost - expected).abs() < 1e-12,
+                    "{provider}/{model}"
+                );
+                let (_, info) = service
+                    .get_model_info_for_provider_at(provider, model, time)
+                    .unwrap();
+                assert_eq!(
+                    info.extra["cache_read_input_token_cost"],
+                    serde_json::json!(cache)
+                );
+                assert_eq!(
+                    info.extra["input_cost_per_token_priority"],
+                    serde_json::json!(priority)
+                );
+                if provider == "vertex_ai" {
+                    assert_eq!(
+                        info.extra["input_cost_per_audio_token_priority"],
+                        serde_json::json!(priority)
+                    );
+                }
+            }
+            let (resolved, historical) = service
+                .get_model_info_for_provider_at(provider, model, before)
+                .unwrap();
+            let reserved = super::super::google::maximum_scheduled_model_info(
+                provider,
+                &resolved,
+                &historical,
+            );
+            assert_eq!(reserved.input_cost_per_token, Some(4e-6));
+            assert_eq!(reserved.output_cost_per_token, Some(2e-5));
+        }
+    }
+
+    let reseller = service
+        .calculate_loaded_usage_cost_for_provider_at(
+            "opencode_go",
+            "gemini-4-argon",
+            &usage,
+            redirect,
+        )
+        .unwrap();
+    assert!((reseller.total_cost - 0.30).abs() < 1e-12);
+}
+
+#[test]
+fn gemini_frontier_schedule_leaves_custom_audio_prices_alone() {
+    use chrono::TimeZone;
+
+    let service = PricingService::with_embedded_default().unwrap();
+    let before = Utc.with_ymd_and_hms(2026, 11, 30, 0, 0, 0).unwrap();
+    let after = Utc.with_ymd_and_hms(2026, 12, 1, 0, 0, 0).unwrap();
+    let (_, mut historical) = service
+        .get_model_info_for_provider_at("vertex_ai", "gemini-4-argon", before)
+        .unwrap();
+    historical.extra.insert(
+        "input_cost_per_audio_token".into(),
+        serde_json::json!(0.123),
+    );
+    service.add_custom_model("vertex_ai/gemini-4-argon".into(), historical);
+    let (_, custom) = service
+        .get_model_info_for_provider_at("vertex_ai", "gemini-4-argon", after)
+        .unwrap();
+    assert_eq!(custom.input_cost_per_token, Some(2e-6));
+    assert_eq!(
+        custom.extra["input_cost_per_audio_token"],
+        serde_json::json!(0.123)
+    );
+}
+
+#[test]
 fn provider_aware_authority_resolves_anthropic_mimo_alias() {
     let service = match PricingService::with_embedded_default() {
         Ok(service) => service,
