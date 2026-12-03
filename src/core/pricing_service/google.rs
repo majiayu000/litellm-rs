@@ -6,6 +6,7 @@ use chrono::{DateTime, Utc};
 
 use super::types::LiteLLMModelInfo;
 
+const GEMINI_FRONTIER_STANDARD_PRICING_START_UTC: i64 = 1_796_083_200;
 const GEMINI_FLASH_STANDARD_PRICING_START_UTC: i64 = 1_798_761_600;
 const PROMOTIONAL_INPUT: f64 = 7.5e-7;
 const PROMOTIONAL_OUTPUT: f64 = 3.75e-6;
@@ -34,41 +35,22 @@ pub(super) fn effective_model_info_at<'a>(
     }
 
     let local_model = crate::core::types::model_id::ModelIdRef::parse(resolved_model).model();
-    if !matches!(
+    let Some((cutoff, promotional, standard)) = scheduled_rates(
+        &requested_provider,
+        &catalog_provider,
         local_model,
-        "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.8-flash"
-    ) || !has_official_flash_source(model_info)
-    {
+        model_info,
+    ) else {
         return Cow::Borrowed(model_info);
-    }
+    };
 
-    let is_promotional = has_complete_rate_signature(
-        model_info,
-        PROMOTIONAL_INPUT,
-        PROMOTIONAL_OUTPUT,
-        PROMOTIONAL_CACHE_READ,
-    );
-    let is_standard = has_complete_rate_signature(
-        model_info,
-        STANDARD_INPUT,
-        STANDARD_OUTPUT,
-        STANDARD_CACHE_READ,
-    );
-    let use_standard = pricing_time.timestamp() >= GEMINI_FLASH_STANDARD_PRICING_START_UTC;
+    let is_promotional = has_complete_rate_signature(model_info, promotional);
+    let is_standard = has_complete_rate_signature(model_info, standard);
+    let use_standard = pricing_time.timestamp() >= cutoff;
 
     match (use_standard, is_promotional, is_standard) {
-        (true, true, false) => model_info_with_rates(
-            model_info,
-            STANDARD_INPUT,
-            STANDARD_OUTPUT,
-            STANDARD_CACHE_READ,
-        ),
-        (false, false, true) => model_info_with_rates(
-            model_info,
-            PROMOTIONAL_INPUT,
-            PROMOTIONAL_OUTPUT,
-            PROMOTIONAL_CACHE_READ,
-        ),
+        (true, true, false) => model_info_with_rates(model_info, standard),
+        (false, false, true) => model_info_with_rates(model_info, promotional),
         _ => Cow::Borrowed(model_info),
     }
 }
@@ -82,31 +64,64 @@ pub(super) fn maximum_scheduled_model_info<'a>(
     let catalog_provider =
         crate::core::pricing::normalize_pricing_provider(&model_info.litellm_provider);
     let local_model = crate::core::types::model_id::ModelIdRef::parse(resolved_model).model();
-    if uses_google_completion_calculator(&requested_provider, &catalog_provider)
-        && matches!(
-            local_model,
-            "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.8-flash"
-        )
-        && has_official_flash_source(model_info)
-        && has_complete_rate_signature(
-            model_info,
-            PROMOTIONAL_INPUT,
-            PROMOTIONAL_OUTPUT,
-            PROMOTIONAL_CACHE_READ,
-        )
-    {
-        model_info_with_rates(
-            model_info,
-            STANDARD_INPUT,
-            STANDARD_OUTPUT,
-            STANDARD_CACHE_READ,
-        )
-    } else {
-        Cow::Borrowed(model_info)
+    match scheduled_rates(
+        &requested_provider,
+        &catalog_provider,
+        local_model,
+        model_info,
+    ) {
+        Some((_, promotional, standard))
+            if has_complete_rate_signature(model_info, promotional) =>
+        {
+            model_info_with_rates(model_info, standard)
+        }
+        _ => Cow::Borrowed(model_info),
     }
 }
 
-fn has_official_flash_source(model_info: &LiteLLMModelInfo) -> bool {
+type Rates = (f64, f64, f64);
+
+fn scheduled_rates(
+    requested_provider: &str,
+    catalog_provider: &str,
+    local_model: &str,
+    model_info: &LiteLLMModelInfo,
+) -> Option<(i64, Rates, Rates)> {
+    if !has_official_google_source(model_info) {
+        return None;
+    }
+    if matches!(local_model, "gemini-4-argon" | "gemini-4-carbon")
+        && matches!(catalog_provider, "gemini" | "vertex_ai")
+        && (requested_provider.is_empty() || requested_provider == catalog_provider)
+    {
+        // Google redirects Developer API Argon traffic to Carbon on December 15.
+        // Both models have identical public token prices after December 1, so
+        // no routing or second price update is required here.
+        return Some((
+            GEMINI_FRONTIER_STANDARD_PRICING_START_UTC,
+            (2e-6, 1e-5, 1e-7),
+            (4e-6, 2e-5, 2e-7),
+        ));
+    }
+    if matches!(
+        local_model,
+        "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.8-flash"
+    ) && uses_google_completion_calculator(requested_provider, catalog_provider)
+    {
+        return Some((
+            GEMINI_FLASH_STANDARD_PRICING_START_UTC,
+            (
+                PROMOTIONAL_INPUT,
+                PROMOTIONAL_OUTPUT,
+                PROMOTIONAL_CACHE_READ,
+            ),
+            (STANDARD_INPUT, STANDARD_OUTPUT, STANDARD_CACHE_READ),
+        ));
+    }
+    None
+}
+
+fn has_official_google_source(model_info: &LiteLLMModelInfo) -> bool {
     matches!(
         model_info
             .extra
@@ -122,14 +137,15 @@ fn has_official_flash_source(model_info: &LiteLLMModelInfo) -> bool {
 
 fn has_complete_rate_signature(
     model_info: &LiteLLMModelInfo,
-    input: f64,
-    output: f64,
-    cache_read: f64,
+    (input, output, cache_read): Rates,
 ) -> bool {
     let (priority_input, priority_output, priority_cache_read) = priority_rates(input);
     model_info.input_cost_per_token == Some(input)
         && model_info.output_cost_per_token == Some(output)
         && required_extra_rate_matches(model_info, "cache_read_input_token_cost", cache_read)
+        && frontier_audio_rates(input, priority_input)
+            .into_iter()
+            .all(|(key, rate)| optional_extra_rate_matches(model_info, key, rate))
         && optional_extra_rate_matches(model_info, "output_cost_per_reasoning_token", output)
         && optional_extra_rate_matches(model_info, "input_cost_per_token_batches", input / 2.0)
         && optional_extra_rate_matches(model_info, "output_cost_per_token_batches", output / 2.0)
@@ -159,7 +175,11 @@ fn has_complete_rate_signature(
 }
 
 fn priority_rates(input: f64) -> (f64, f64, f64) {
-    if input == PROMOTIONAL_INPUT {
+    if input == 2e-6 {
+        (3.6e-6, 1.8e-5, 1.8e-7)
+    } else if input == 4e-6 {
+        (7.2e-6, 3.6e-5, 3.6e-7)
+    } else if input == PROMOTIONAL_INPUT {
         (
             PROMOTIONAL_PRIORITY_INPUT,
             PROMOTIONAL_PRIORITY_OUTPUT,
@@ -172,6 +192,20 @@ fn priority_rates(input: f64) -> (f64, f64, f64) {
             STANDARD_PRIORITY_CACHE_READ,
         )
     }
+}
+
+fn frontier_audio_rates(
+    input: f64,
+    priority_input: f64,
+) -> impl Iterator<Item = (&'static str, f64)> {
+    [
+        ("input_cost_per_audio_token", input),
+        ("input_cost_per_audio_token_batches", input / 2.0),
+        ("input_cost_per_audio_token_flex", input / 2.0),
+        ("input_cost_per_audio_token_priority", priority_input),
+    ]
+    .into_iter()
+    .filter(move |_| input == 2e-6 || input == 4e-6)
 }
 
 fn required_extra_rate_matches(model_info: &LiteLLMModelInfo, key: &str, expected: f64) -> bool {
@@ -191,9 +225,7 @@ fn optional_extra_rate_matches(model_info: &LiteLLMModelInfo, key: &str, expecte
 
 fn model_info_with_rates<'a>(
     model_info: &'a LiteLLMModelInfo,
-    input: f64,
-    output: f64,
-    cache_read: f64,
+    (input, output, cache_read): Rates,
 ) -> Cow<'a, LiteLLMModelInfo> {
     let mut effective = model_info.clone();
     let (priority_input, priority_output, priority_cache_read) = priority_rates(input);
@@ -211,7 +243,10 @@ fn model_info_with_rates<'a>(
         ("input_cost_per_token_priority", priority_input),
         ("output_cost_per_token_priority", priority_output),
         ("cache_read_input_token_cost_priority", priority_cache_read),
-    ] {
+    ]
+    .into_iter()
+    .chain(frontier_audio_rates(input, priority_input))
+    {
         if effective.extra.contains_key(key) {
             effective
                 .extra
