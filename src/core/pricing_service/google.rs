@@ -144,7 +144,6 @@ fn has_complete_rate_signature(
         && model_info.output_cost_per_token == Some(output)
         && required_extra_rate_matches(model_info, "cache_read_input_token_cost", cache_read)
         && frontier_audio_rates(input, priority_input)
-            .into_iter()
             .all(|(key, rate)| optional_extra_rate_matches(model_info, key, rate))
         && optional_extra_rate_matches(model_info, "output_cost_per_reasoning_token", output)
         && optional_extra_rate_matches(model_info, "input_cost_per_token_batches", input / 2.0)
