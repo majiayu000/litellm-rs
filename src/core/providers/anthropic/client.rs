@@ -150,7 +150,7 @@ impl AnthropicClient {
         let request = client.request_preserving_endpoint_policy(reqwest::Method::POST, &url)?;
         let response = timeout(
             Duration::from_secs(self.config.request_timeout),
-            apply_provider_headers(request.json(&body), headers).send(),
+            apply_provider_headers(request, headers).json(&body).send(),
         )
         .await
         .map_err(|_| ProviderError::timeout("anthropic", "Messages response header timeout"))?
@@ -213,10 +213,10 @@ impl AnthropicClient {
         headers: Vec<HeaderPair>,
     ) -> Result<Value, ProviderError> {
         let url = format!("{}{}", self.config.base_url.trim_end_matches('/'), endpoint);
-
+        let request = apply_provider_headers(self.http_client.post(&url)?, headers);
         let response = timeout(
             Duration::from_secs(self.config.request_timeout),
-            apply_provider_headers(self.http_client.post(&url)?.json(&body), headers).send(),
+            request.json(&body).send(),
         )
         .await
         .map_err(|_| anthropic_network_error("Request timeout"))?
@@ -233,10 +233,10 @@ impl AnthropicClient {
         headers: Vec<HeaderPair>,
     ) -> Result<Response, ProviderError> {
         let url = format!("{}{}", self.config.base_url.trim_end_matches('/'), endpoint);
-
+        let request = apply_provider_headers(self.streaming_client.post(&url)?, headers);
         let response = timeout(
             Duration::from_secs(self.config.request_timeout),
-            apply_provider_headers(self.streaming_client.post(&url)?.json(&body), headers).send(),
+            request.json(&body).send(),
         )
         .await
         .map_err(|_| anthropic_network_error("Request timeout"))?

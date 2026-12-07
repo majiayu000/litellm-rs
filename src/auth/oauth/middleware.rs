@@ -261,7 +261,7 @@ fn extract_session_id(req: &ServiceRequest) -> Option<String> {
     }
 
     // Try cookie
-    if let Some(cookie) = req.cookie("session_id") {
+    if let Some(cookie) = req.cookie_0_18("session_id") {
         return Some(cookie.value().to_string());
     }
 
@@ -338,7 +338,7 @@ impl actix_web::FromRequest for OAuthUser {
                     .and_then(|h| h.strip_prefix("Bearer "))
                     .map(String::from)
             })
-            .or_else(|| req.cookie("session_id").map(|c| c.value().to_string()));
+            .or_else(|| req.cookie_0_18("session_id").map(|c| c.value().to_string()));
 
         let oauth_state = req
             .app_data::<web::Data<super::handlers::OAuthState>>()
@@ -409,7 +409,7 @@ impl actix_web::FromRequest for OptionalOAuthUser {
                     .and_then(|h| h.strip_prefix("Bearer "))
                     .map(String::from)
             })
-            .or_else(|| req.cookie("session_id").map(|c| c.value().to_string()));
+            .or_else(|| req.cookie_0_18("session_id").map(|c| c.value().to_string()));
 
         let oauth_state = req
             .app_data::<web::Data<super::handlers::OAuthState>>()
@@ -437,6 +437,17 @@ impl actix_web::FromRequest for OptionalOAuthUser {
 mod tests {
     use super::*;
     use crate::auth::oauth::session::InMemorySessionStore;
+
+    #[test]
+    fn extracts_oauth_session_from_cookie() {
+        let request = actix_web::test::TestRequest::default()
+            .insert_header(("Cookie", "other=ignored; session_id=test%2Dsession"))
+            .to_srv_request();
+        assert_eq!(
+            extract_session_id(&request).as_deref(),
+            Some("test-session")
+        );
+    }
 
     #[test]
     fn test_middleware_creation() {
