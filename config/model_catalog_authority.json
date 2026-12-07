@@ -2,10 +2,10 @@
   "_metadata": {
     "schema_version": 1,
     "revision": "2026-10-04-remaining-static-catalog",
-    "decision_source_sha256": "f865a2ee6b17511d08763ddfece88bf1293f6d64e0cc266d653083993f5f4975",
-    "pricing_universe_sha256": "0c2e7d514358b6f795db40d15d1ea3e93fa8dd9ddcbc437627df2175ab41e3c6",
-    "classification_sha256": "8f966407945bae91fcd8d5d2cd3b50d8b7535a6536cec68af0a7e48988c74acc",
-    "total_entry_count": 5128,
+    "decision_source_sha256": "d0d30427716004964bf38b869e65b7f21b909aa1081b689763c2c00639a71079",
+    "pricing_universe_sha256": "b693b77bd0b5ad57f11e30273b30e6f7953d5267fe1caaa742a756b17285ccba",
+    "classification_sha256": "3cf2addaa6478a2832678e198153e5794596e490e26c2db6f3e8e7193c6c0930",
+    "total_entry_count": 5130,
     "enforced_providers": [
       "azure",
       "azure_ai",
@@ -265,7 +265,7 @@
       "gemini": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 85
+        "unreviewed": 86
       },
       "gigachat": {
         "callable": 0,
@@ -660,7 +660,7 @@
       "vertex_ai": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 67
+        "unreviewed": 68
       },
       "vertex_ai-ai21_models": {
         "callable": 0,
@@ -21186,6 +21186,14 @@
     },
     {
       "provider": "gemini",
+      "pricing_key": "gemini/gemini-4-carbon",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "official-gemini-carbon-pricing-2026-12-03"
+      ]
+    },
+    {
+      "provider": "gemini",
       "pricing_key": "gemini/gemini-embedding-001",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -40320,6 +40328,14 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "upstream-pricing-baddc67041e0888b8bcdc32d43e86c946c867c76"
+      ]
+    },
+    {
+      "provider": "vertex_ai",
+      "pricing_key": "vertex_ai/gemini-4-carbon",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "official-vertex_ai-carbon-pricing-2026-12-03"
       ]
     },
     {

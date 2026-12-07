@@ -1256,6 +1256,18 @@
       "reviewed_on": "2026-11-04",
       "revision": "cbe361d97079c73fe5b2800a4f215eb6057c857d",
       "sha256": "363799541e3cf722b0a5c9317bebb070b417fc4a932313aeedc6d37f26af23c9"
+    },
+    "official-gemini-carbon-pricing-2026-12-03": {
+      "kind": "official_model_token_pricing",
+      "location": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-carbon",
+      "reviewed_on": "2026-12-03",
+      "revision": "gemini-4-carbon-standard-2026-12-01"
+    },
+    "official-vertex_ai-carbon-pricing-2026-12-03": {
+      "kind": "official_model_token_pricing",
+      "location": "https://cloud.google.com/model-garden/pricing",
+      "reviewed_on": "2026-12-03",
+      "revision": "gemini-4-carbon-standard-2026-12-01"
     }
   },
   "provider_aliases": {
@@ -44253,6 +44265,22 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "upstream-pricing-cbe361d97079c73fe5b2800a4f215eb6057c857d"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pricing_key": "gemini/gemini-4-carbon",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "official-gemini-carbon-pricing-2026-12-03"
+      ]
+    },
+    {
+      "provider": "vertex_ai",
+      "pricing_key": "vertex_ai/gemini-4-carbon",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "official-vertex_ai-carbon-pricing-2026-12-03"
       ]
     }
   ]
