@@ -69,6 +69,20 @@ aarch64/x86_64 and Windows x86_64 are attached to the
 as `rust-litellm-gateway-v0.10.1-<platform>.tar.gz` (`.zip` on Windows) with
 `.sha256` checksums.
 
+On macOS, Homebrew installs the release binary from the
+[majiayu000/tap](https://github.com/majiayu000/homebrew-tap) formula
+`rust-litellm-gateway`; the command is `gateway`:
+
+```bash
+brew install majiayu000/tap/rust-litellm-gateway
+mkdir -p config
+curl -L https://raw.githubusercontent.com/majiayu000/litellm-rs/v0.10.1/config/gateway.dev.yaml.example -o config/gateway.yaml
+gateway
+```
+
+`brew info majiayu000/tap/rust-litellm-gateway` shows the version the formula
+installs; download the example config from that same release tag.
+
 Or run from source:
 
 ```bash
