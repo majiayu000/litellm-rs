@@ -138,11 +138,9 @@ impl GeminiClient {
         } else {
             &self.http_client
         };
-        let send = apply_provider_headers(
-            client.post(url)?.json(&request.body),
-            self.get_request_headers(),
-        )
-        .send();
+        let send = apply_provider_headers(client.post(url)?, self.get_request_headers())
+            .json(&request.body)
+            .send();
         let response = timeout(Duration::from_secs(self.config.request_timeout), send)
             .await
             .map_err(|_| ProviderError::timeout("gemini_proxy", "Gemini response header timeout"))?
@@ -204,7 +202,9 @@ impl GeminiClient {
 
         let response = timeout(
             Duration::from_secs(self.config.request_timeout),
-            apply_provider_headers(self.http_client.post(&url)?.json(&body), headers).send(),
+            apply_provider_headers(self.http_client.post(&url)?, headers)
+                .json(&body)
+                .send(),
         )
         .await
         .map_err(|_| gemini_network_error("Request timeout"))?
@@ -236,7 +236,9 @@ impl GeminiClient {
 
         let response = timeout(
             Duration::from_secs(self.config.request_timeout),
-            apply_provider_headers(self.streaming_client.post(&url)?.json(&body), headers).send(),
+            apply_provider_headers(self.streaming_client.post(&url)?, headers)
+                .json(&body)
+                .send(),
         )
         .await
         .map_err(|_| gemini_network_error("Request timeout"))?
