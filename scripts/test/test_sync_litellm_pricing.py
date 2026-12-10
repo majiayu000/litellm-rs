@@ -166,18 +166,36 @@ class SyncPricingTests(unittest.TestCase):
                 sync.load_overlay_entries([missing])
 
     def test_openrouter_rows_survive_upstream_removal(self) -> None:
-        # Upstream LiteLLM deleted every OpenRouter row (BerriAI/litellm#45665-#45669)
-        # and bills OpenRouter from usage.cost. The gateway still needs these rows
-        # to estimate admission reservations, so they must stay local overlays.
-        catalog = sync.load_json(CATALOG_PATH)
-        openrouter = {
-            model
-            for model, row in catalog.items()
-            if model != "_metadata" and row.get("litellm_provider") == "openrouter"
-        }
-        self.assertTrue(openrouter)
+        # #1483 explicitly preserved local reservation estimates when upstream
+        # removed OpenRouter prices. Newly supplied prices are not local overlays.
         overlay = sync.load_overlay_entries([CATALOG_PATH])
-        self.assertLessEqual(openrouter, set(overlay))
+        preserved = {
+            model: row for model, row in overlay.items()
+            if row["litellm_provider"] == "openrouter"
+        }
+        self.assertIn("openrouter/openai/gpt-4o", preserved)
+        self.assertIn("openrouter/anthropic/claude-sonnet-4", preserved)
+
+        new_model = "openrouter/example/upstream-only"
+        source = {new_model: preserved["openrouter/openai/gpt-4o"].copy()}
+        refreshed, _ = sync.render_catalog(
+            source, source, overlay, sync.DEFAULT_SOURCE_URL,
+            sync.DEFAULT_SOURCE_COMMIT, "d" * 64,
+        )
+        self.assertEqual(refreshed[new_model], source[new_model])
+        self.assertNotIn(new_model, refreshed["_metadata"]["compatibility_overlay_keys"])
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = pathlib.Path(temp_dir) / "refreshed.json"
+            path.write_text(json.dumps(refreshed), encoding="utf-8")
+            next_overlay = sync.load_overlay_entries([path])
+
+        retired, _ = sync.render_catalog(
+            {}, {}, next_overlay, sync.DEFAULT_SOURCE_URL,
+            sync.DEFAULT_SOURCE_COMMIT, "e" * 64,
+        )
+        self.assertEqual({model: retired[model] for model in preserved}, preserved)
+        self.assertNotIn(new_model, retired)
 
     def test_new_output_path_is_not_an_implicit_declared_overlay(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
