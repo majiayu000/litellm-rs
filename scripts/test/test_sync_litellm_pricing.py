@@ -166,23 +166,32 @@ class SyncPricingTests(unittest.TestCase):
                 sync.load_overlay_entries([missing])
 
     def test_openrouter_rows_survive_upstream_removal(self) -> None:
-        # #1483 explicitly preserved local reservation estimates when upstream
-        # removed OpenRouter prices. Newly supplied prices are not local overlays.
+        # #1483 kept these reservation estimates after LiteLLM removed them.
+        # A freshly generated catalog cannot serve as its own retention oracle.
+        fixture = REPO_ROOT / "scripts/test/fixtures/openrouter_reservation_keys.txt"
+        required = set(fixture.read_text(encoding="utf-8").splitlines())
+        self.assertEqual(len(required), 486)
         overlay = sync.load_overlay_entries([CATALOG_PATH])
         preserved = {
-            model: row for model, row in overlay.items()
+            model: row.copy() for model, row in overlay.items()
             if row["litellm_provider"] == "openrouter"
         }
-        self.assertIn("openrouter/openai/gpt-4o", preserved)
-        self.assertIn("openrouter/anthropic/claude-sonnet-4", preserved)
+        self.assertEqual(sorted(required - preserved.keys()), [])
 
+        # Additional upstream rows must not become permanent local overrides.
         new_model = "openrouter/example/upstream-only"
-        source = {new_model: preserved["openrouter/openai/gpt-4o"].copy()}
+        new_row = {
+            "litellm_provider": "openrouter",
+            "mode": "chat",
+            "input_cost_per_token": 0.000001,
+            "output_cost_per_token": 0.000002,
+        }
+        source = {new_model: new_row.copy()}
         refreshed, _ = sync.render_catalog(
             source, source, overlay, sync.DEFAULT_SOURCE_URL,
             sync.DEFAULT_SOURCE_COMMIT, "d" * 64,
         )
-        self.assertEqual(refreshed[new_model], source[new_model])
+        self.assertEqual(refreshed[new_model], new_row)
         self.assertNotIn(new_model, refreshed["_metadata"]["compatibility_overlay_keys"])
 
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -190,6 +199,7 @@ class SyncPricingTests(unittest.TestCase):
             path.write_text(json.dumps(refreshed), encoding="utf-8")
             next_overlay = sync.load_overlay_entries([path])
 
+        self.assertNotIn(new_model, next_overlay)
         retired, _ = sync.render_catalog(
             {}, {}, next_overlay, sync.DEFAULT_SOURCE_URL,
             sync.DEFAULT_SOURCE_COMMIT, "e" * 64,
