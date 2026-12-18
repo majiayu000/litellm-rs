@@ -553,8 +553,10 @@ fn tiered_cost_per_token(
         .unwrap_or(base_cost)
 }
 
+/// Only plain `<field>_above_<N>_tokens` keys are tiers; service-tier variants
+/// such as `..._above_200k_tokens_batches` must not compete with them.
 fn extract_tier_threshold(key: &str) -> Option<u32> {
-    let threshold = key.split("_above_").nth(1)?.split("_tokens").next()?;
+    let threshold = key.split_once("_above_")?.1.strip_suffix("_tokens")?;
     if let Some(number) = threshold.strip_suffix('k') {
         number.parse::<u32>().ok().map(|value| value * 1000)
     } else {

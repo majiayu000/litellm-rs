@@ -128,7 +128,7 @@ fn test_generic_cost_fails_closed_for_flat_image_without_image_count() {
     let mut usage = UsageTokens::new(0, 0);
     usage.image_tokens = Some(1);
 
-    let result = generic_cost_per_token("amazon.nova-canvas-v1:0", &usage, "bedrock");
+    let result = generic_cost_per_token("amazon.titan-image-generator-v2:0", &usage, "bedrock");
 
     assert!(matches!(result, Err(CostError::MissingPricing { .. })));
 }

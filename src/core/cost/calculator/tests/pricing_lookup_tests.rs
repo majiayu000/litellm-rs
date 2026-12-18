@@ -244,7 +244,7 @@ fn test_runtime_pricing_reaches_groq_and_native_gemini_shared_rows() {
 
     let groq = generic_cost_per_token("gpt-oss-120b", &usage, "groq")
         .expect("Groq provider should match prefixed shared pricing rows by model id");
-    assert_cost_eq(groq.total_cost, 0.00045);
+    assert_cost_eq(groq.total_cost, 0.000685);
 }
 
 #[test]

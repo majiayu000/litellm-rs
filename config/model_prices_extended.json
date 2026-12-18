@@ -7,8 +7,8 @@
     "source_sha256": "f6df8ed143c5224af53637a15cb69c77dc6801bd0c23c96741a29f711ea69c4c",
     "generated_by": "scripts/sync_litellm_pricing.py",
     "upstream_model_count": 7441,
-    "compatibility_overlay_count": 710,
-    "compatibility_overlay_override_count": 116,
+    "compatibility_overlay_count": 711,
+    "compatibility_overlay_override_count": 117,
     "compatibility_overlay_add_count": 594,
     "compatibility_overlay_keys": [
       "MiniMax-M2",
@@ -718,6 +718,7 @@
       "xai/grok-4.5",
       "xai/grok-4.5-latest",
       "xai/grok-4.6",
+      "xai/grok-4.6-latest",
       "xai/grok-4.7",
       "yi-large",
       "yi-medium"
@@ -21114,7 +21115,16 @@
       }
     ],
     "deprecation_date": "2027-03-01",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "cache_creation_input_token_cost": 6.25e-08,
+    "cache_read_input_token_cost": 1e-08,
+    "explicit_cache_read_input_token_cost": 5e-09,
+    "input_cost_per_token": 5e-08,
+    "output_cost_per_token": 4e-07,
+    "input_cost_per_token_above_256k_tokens": 2.5e-07,
+    "output_cost_per_token_above_256k_tokens": 2e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 5e-08,
+    "cache_creation_input_token_cost_above_256k_tokens": 3.125e-07
   },
   "dashscope/qwen-flash-2025-07-28": {
     "litellm_provider": "dashscope",
@@ -21144,7 +21154,11 @@
       }
     ],
     "deprecation_date": "2027-03-01",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "input_cost_per_token": 5e-08,
+    "output_cost_per_token": 4e-07,
+    "input_cost_per_token_above_256k_tokens": 2.5e-07,
+    "output_cost_per_token_above_256k_tokens": 2e-06
   },
   "dashscope/qwen3.7-flash": {
     "litellm_provider": "dashscope",
@@ -21192,7 +21206,20 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 3.75e-08,
+    "cache_read_input_token_cost": 6e-09,
+    "explicit_cache_read_input_token_cost": 3e-09,
+    "input_cost_per_token": 3e-08,
+    "output_cost_per_token": 1.3e-07,
+    "input_cost_per_token_above_32k_tokens": 1e-07,
+    "output_cost_per_token_above_32k_tokens": 4e-07,
+    "cache_read_input_token_cost_above_32k_tokens": 2e-08,
+    "cache_creation_input_token_cost_above_32k_tokens": 1.25e-07,
+    "input_cost_per_token_above_256k_tokens": 2e-07,
+    "output_cost_per_token_above_256k_tokens": 8e-07,
+    "cache_read_input_token_cost_above_256k_tokens": 4e-08,
+    "cache_creation_input_token_cost_above_256k_tokens": 2.5e-07
   },
   "dashscope/qwen3.7-flash-2026-07-15": {
     "litellm_provider": "dashscope",
@@ -21240,7 +21267,20 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 3.75e-08,
+    "cache_read_input_token_cost": 6e-09,
+    "explicit_cache_read_input_token_cost": 3e-09,
+    "input_cost_per_token": 3e-08,
+    "output_cost_per_token": 1.3e-07,
+    "input_cost_per_token_above_32k_tokens": 1e-07,
+    "output_cost_per_token_above_32k_tokens": 4e-07,
+    "cache_read_input_token_cost_above_32k_tokens": 2e-08,
+    "cache_creation_input_token_cost_above_32k_tokens": 1.25e-07,
+    "input_cost_per_token_above_256k_tokens": 2e-07,
+    "output_cost_per_token_above_256k_tokens": 8e-07,
+    "cache_read_input_token_cost_above_256k_tokens": 4e-08,
+    "cache_creation_input_token_cost_above_256k_tokens": 2.5e-07
   },
   "dashscope/qwen3.6-flash": {
     "litellm_provider": "dashscope",
@@ -21275,7 +21315,14 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 3.125e-07,
+    "explicit_cache_read_input_token_cost": 2.5e-08,
+    "input_cost_per_token": 2.5e-07,
+    "output_cost_per_token": 1.5e-06,
+    "input_cost_per_token_above_256k_tokens": 1e-06,
+    "output_cost_per_token_above_256k_tokens": 4e-06,
+    "cache_creation_input_token_cost_above_256k_tokens": 1.25e-06
   },
   "dashscope/qwen3.6-flash-2026-04-16": {
     "litellm_provider": "dashscope",
@@ -21305,7 +21352,11 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 2.5e-07,
+    "output_cost_per_token": 1.5e-06,
+    "input_cost_per_token_above_256k_tokens": 1e-06,
+    "output_cost_per_token_above_256k_tokens": 4e-06
   },
   "dashscope/qwen3.5-flash": {
     "cache_creation_input_token_cost": 1.25e-07,
@@ -21395,7 +21446,17 @@
       }
     ],
     "deprecation_date": "2027-03-01",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "cache_creation_input_token_cost": 5e-07,
+    "cache_read_input_token_cost": 8e-08,
+    "explicit_cache_read_input_token_cost": 4e-08,
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_reasoning_token": 4e-06,
+    "output_cost_per_token": 1.2e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 3.6e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 2.4e-07,
+    "cache_creation_input_token_cost_above_256k_tokens": 1.5e-06
   },
   "dashscope/qwen-plus-2025-12-01": {
     "litellm_provider": "dashscope",
@@ -21425,7 +21486,12 @@
       }
     ],
     "deprecation_date": "2027-03-01",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_reasoning_token": 4e-06,
+    "output_cost_per_token": 1.2e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 3.6e-06
   },
   "dashscope/qwen-plus-2025-01-25": {
     "input_cost_per_token": 4e-07,
@@ -21501,7 +21567,12 @@
       }
     ],
     "deprecation_date": "2026-10-10",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_reasoning_token": 4e-06,
+    "output_cost_per_token": 1.2e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 3.6e-06
   },
   "dashscope/qwen-plus-2025-09-11": {
     "litellm_provider": "dashscope",
@@ -21533,7 +21604,12 @@
       }
     ],
     "deprecation_date": "2026-10-10",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_reasoning_token": 4e-06,
+    "output_cost_per_token": 1.2e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 3.6e-06
   },
   "dashscope/qwen-plus-latest": {
     "litellm_provider": "dashscope",
@@ -21565,7 +21641,12 @@
       }
     ],
     "deprecation_date": "2027-03-01",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_reasoning_token": 4e-06,
+    "output_cost_per_token": 1.2e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 3.6e-06
   },
   "dashscope/qwen-turbo": {
     "input_cost_per_token": 5e-08,
@@ -21695,7 +21776,24 @@
       }
     ],
     "deprecation_date": "2027-03-01",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "cache_creation_input_token_cost": 3.75e-07,
+    "cache_read_input_token_cost": 6e-08,
+    "explicit_cache_read_input_token_cost": 3e-08,
+    "input_cost_per_token": 3e-07,
+    "output_cost_per_token": 1.5e-06,
+    "input_cost_per_token_above_32k_tokens": 5e-07,
+    "output_cost_per_token_above_32k_tokens": 2.5e-06,
+    "cache_read_input_token_cost_above_32k_tokens": 1e-07,
+    "cache_creation_input_token_cost_above_32k_tokens": 6.25e-07,
+    "input_cost_per_token_above_128k_tokens": 8e-07,
+    "output_cost_per_token_above_128k_tokens": 4e-06,
+    "cache_read_input_token_cost_above_128k_tokens": 1.6e-07,
+    "cache_creation_input_token_cost_above_128k_tokens": 1e-06,
+    "input_cost_per_token_above_256k_tokens": 1.6e-06,
+    "output_cost_per_token_above_256k_tokens": 9.6e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 3.2e-07,
+    "cache_creation_input_token_cost_above_256k_tokens": 2e-06
   },
   "dashscope/qwen3-coder-flash-2025-07-28": {
     "litellm_provider": "dashscope",
@@ -21741,7 +21839,15 @@
       }
     ],
     "deprecation_date": "2027-03-01",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "input_cost_per_token": 3e-07,
+    "output_cost_per_token": 1.5e-06,
+    "input_cost_per_token_above_32k_tokens": 5e-07,
+    "output_cost_per_token_above_32k_tokens": 2.5e-06,
+    "input_cost_per_token_above_128k_tokens": 8e-07,
+    "output_cost_per_token_above_128k_tokens": 4e-06,
+    "input_cost_per_token_above_256k_tokens": 1.6e-06,
+    "output_cost_per_token_above_256k_tokens": 9.6e-06
   },
   "dashscope/qwen3-coder-plus": {
     "litellm_provider": "dashscope",
@@ -21791,7 +21897,19 @@
       }
     ],
     "deprecation_date": "2026-10-10",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "cache_read_input_token_cost": 1e-07,
+    "input_cost_per_token": 1e-06,
+    "output_cost_per_token": 5e-06,
+    "input_cost_per_token_above_32k_tokens": 1.8e-06,
+    "output_cost_per_token_above_32k_tokens": 9e-06,
+    "cache_read_input_token_cost_above_32k_tokens": 1.8e-07,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05,
+    "cache_read_input_token_cost_above_128k_tokens": 3e-07,
+    "input_cost_per_token_above_256k_tokens": 6e-06,
+    "output_cost_per_token_above_256k_tokens": 6e-05,
+    "cache_read_input_token_cost_above_256k_tokens": 6e-07
   },
   "dashscope/qwen3-coder-plus-2025-07-22": {
     "litellm_provider": "dashscope",
@@ -21837,7 +21955,15 @@
       }
     ],
     "deprecation_date": "2026-10-10",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "input_cost_per_token": 1e-06,
+    "output_cost_per_token": 5e-06,
+    "input_cost_per_token_above_32k_tokens": 1.8e-06,
+    "output_cost_per_token_above_32k_tokens": 9e-06,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05,
+    "input_cost_per_token_above_256k_tokens": 6e-06,
+    "output_cost_per_token_above_256k_tokens": 6e-05
   },
   "dashscope/qwen3-max-preview": {
     "litellm_provider": "dashscope",
@@ -21875,7 +22001,13 @@
       }
     ],
     "deprecation_date": "2026-10-10",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "input_cost_per_token": 1.2e-06,
+    "output_cost_per_token": 6e-06,
+    "input_cost_per_token_above_32k_tokens": 2.4e-06,
+    "output_cost_per_token_above_32k_tokens": 1.2e-05,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05
   },
   "dashscope/qwen3-max": {
     "litellm_provider": "dashscope",
@@ -21913,7 +22045,13 @@
       }
     ],
     "deprecation_date": "2026-10-10",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "input_cost_per_token": 1.2e-06,
+    "output_cost_per_token": 6e-06,
+    "input_cost_per_token_above_32k_tokens": 2.4e-06,
+    "output_cost_per_token_above_32k_tokens": 1.2e-05,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05
   },
   "dashscope/qwen3-max-2026-01-23": {
     "litellm_provider": "dashscope",
@@ -21951,7 +22089,13 @@
       }
     ],
     "deprecation_date": "2026-10-10",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "input_cost_per_token": 1.2e-06,
+    "output_cost_per_token": 6e-06,
+    "input_cost_per_token_above_32k_tokens": 2.4e-06,
+    "output_cost_per_token_above_32k_tokens": 1.2e-05,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05
   },
   "dashscope/qwen3-next-80b-a3b-instruct": {
     "input_cost_per_token": 1.5e-07,
@@ -22085,7 +22229,20 @@
       }
     ],
     "deprecation_date": "2027-03-01",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "cache_creation_input_token_cost": 2.5e-07,
+    "cache_read_input_token_cost": 4e-08,
+    "explicit_cache_read_input_token_cost": 2e-08,
+    "input_cost_per_token": 2e-07,
+    "output_cost_per_token": 1.6e-06,
+    "input_cost_per_token_above_32k_tokens": 3e-07,
+    "output_cost_per_token_above_32k_tokens": 2.4e-06,
+    "cache_read_input_token_cost_above_32k_tokens": 6e-08,
+    "cache_creation_input_token_cost_above_32k_tokens": 3.75e-07,
+    "input_cost_per_token_above_128k_tokens": 6e-07,
+    "output_cost_per_token_above_128k_tokens": 4.8e-06,
+    "cache_read_input_token_cost_above_128k_tokens": 1.2e-07,
+    "cache_creation_input_token_cost_above_128k_tokens": 7.5e-07
   },
   "dashscope/qwen3.5-plus": {
     "litellm_provider": "dashscope",
@@ -22121,7 +22278,14 @@
       }
     ],
     "deprecation_date": "2027-01-19",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "cache_creation_input_token_cost": 5e-07,
+    "explicit_cache_read_input_token_cost": 4e-08,
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_token": 2.4e-06,
+    "input_cost_per_token_above_256k_tokens": 5e-07,
+    "output_cost_per_token_above_256k_tokens": 3e-06,
+    "cache_creation_input_token_cost_above_256k_tokens": 6.25e-07
   },
   "dashscope/qwen3.5-plus-2026-04-20": {
     "litellm_provider": "dashscope",
@@ -22158,7 +22322,14 @@
       }
     ],
     "deprecation_date": "2027-01-19",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "cache_creation_input_token_cost": 5e-07,
+    "explicit_cache_read_input_token_cost": 4e-08,
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_token": 2.4e-06,
+    "input_cost_per_token_above_256k_tokens": 5e-07,
+    "output_cost_per_token_above_256k_tokens": 3e-06,
+    "cache_creation_input_token_cost_above_256k_tokens": 6.25e-07
   },
   "dashscope/qwen3.5-plus-2026-02-15": {
     "litellm_provider": "dashscope",
@@ -22190,7 +22361,11 @@
       }
     ],
     "deprecation_date": "2027-01-19",
-    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    "deprecation_source": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_token": 2.4e-06,
+    "input_cost_per_token_above_256k_tokens": 5e-07,
+    "output_cost_per_token_above_256k_tokens": 3e-06
   },
   "dashscope/qwen3.7-max": {
     "cache_creation_input_token_cost": 3.125e-06,
@@ -22278,7 +22453,16 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 5e-07,
+    "cache_read_input_token_cost": 8e-08,
+    "explicit_cache_read_input_token_cost": 4e-08,
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_token": 1.6e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 4.8e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 2.4e-07,
+    "cache_creation_input_token_cost_above_256k_tokens": 1.5e-06
   },
   "dashscope/qwen3.7-plus-2026-05-26": {
     "litellm_provider": "dashscope",
@@ -22315,7 +22499,16 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 5e-07,
+    "cache_read_input_token_cost": 8e-08,
+    "explicit_cache_read_input_token_cost": 4e-08,
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_token": 1.6e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 4.8e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 2.4e-07,
+    "cache_creation_input_token_cost_above_256k_tokens": 1.5e-06
   },
   "dashscope/qwen3.6-plus": {
     "litellm_provider": "dashscope",
@@ -22350,7 +22543,14 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 6.25e-07,
+    "explicit_cache_read_input_token_cost": 5e-08,
+    "input_cost_per_token": 5e-07,
+    "output_cost_per_token": 3e-06,
+    "input_cost_per_token_above_256k_tokens": 2e-06,
+    "output_cost_per_token_above_256k_tokens": 6e-06,
+    "cache_creation_input_token_cost_above_256k_tokens": 2.5e-06
   },
   "dashscope/qwen3.6-plus-2026-04-02": {
     "litellm_provider": "dashscope",
@@ -22380,7 +22580,11 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 5e-07,
+    "output_cost_per_token": 3e-06,
+    "input_cost_per_token_above_256k_tokens": 2e-06,
+    "output_cost_per_token_above_256k_tokens": 6e-06
   },
   "dashscope/qwen3.8-max": {
     "cache_read_input_token_cost": 2.5e-07,
@@ -23180,7 +23384,16 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 6.25e-08,
+    "cache_read_input_token_cost": 1e-08,
+    "explicit_cache_read_input_token_cost": 5e-09,
+    "input_cost_per_token": 5e-08,
+    "output_cost_per_token": 4e-07,
+    "input_cost_per_token_above_256k_tokens": 2.5e-07,
+    "output_cost_per_token_above_256k_tokens": 2e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 5e-08,
+    "cache_creation_input_token_cost_above_256k_tokens": 3.125e-07
   },
   "qwencloud/qwen-flash-2025-07-28": {
     "litellm_provider": "qwencloud",
@@ -23208,7 +23421,11 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 5e-08,
+    "output_cost_per_token": 4e-07,
+    "input_cost_per_token_above_256k_tokens": 2.5e-07,
+    "output_cost_per_token_above_256k_tokens": 2e-06
   },
   "qwencloud/qwen3.7-flash": {
     "litellm_provider": "qwencloud",
@@ -23256,7 +23473,20 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 3.75e-08,
+    "cache_read_input_token_cost": 6e-09,
+    "explicit_cache_read_input_token_cost": 3e-09,
+    "input_cost_per_token": 3e-08,
+    "output_cost_per_token": 1.3e-07,
+    "input_cost_per_token_above_32k_tokens": 1e-07,
+    "output_cost_per_token_above_32k_tokens": 4e-07,
+    "cache_read_input_token_cost_above_32k_tokens": 2e-08,
+    "cache_creation_input_token_cost_above_32k_tokens": 1.25e-07,
+    "input_cost_per_token_above_256k_tokens": 2e-07,
+    "output_cost_per_token_above_256k_tokens": 8e-07,
+    "cache_read_input_token_cost_above_256k_tokens": 4e-08,
+    "cache_creation_input_token_cost_above_256k_tokens": 2.5e-07
   },
   "qwencloud/qwen3.7-flash-2026-07-15": {
     "litellm_provider": "qwencloud",
@@ -23304,7 +23534,20 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 3.75e-08,
+    "cache_read_input_token_cost": 6e-09,
+    "explicit_cache_read_input_token_cost": 3e-09,
+    "input_cost_per_token": 3e-08,
+    "output_cost_per_token": 1.3e-07,
+    "input_cost_per_token_above_32k_tokens": 1e-07,
+    "output_cost_per_token_above_32k_tokens": 4e-07,
+    "cache_read_input_token_cost_above_32k_tokens": 2e-08,
+    "cache_creation_input_token_cost_above_32k_tokens": 1.25e-07,
+    "input_cost_per_token_above_256k_tokens": 2e-07,
+    "output_cost_per_token_above_256k_tokens": 8e-07,
+    "cache_read_input_token_cost_above_256k_tokens": 4e-08,
+    "cache_creation_input_token_cost_above_256k_tokens": 2.5e-07
   },
   "qwencloud/qwen3.6-flash": {
     "litellm_provider": "qwencloud",
@@ -23339,7 +23582,14 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 3.125e-07,
+    "explicit_cache_read_input_token_cost": 2.5e-08,
+    "input_cost_per_token": 2.5e-07,
+    "output_cost_per_token": 1.5e-06,
+    "input_cost_per_token_above_256k_tokens": 1e-06,
+    "output_cost_per_token_above_256k_tokens": 4e-06,
+    "cache_creation_input_token_cost_above_256k_tokens": 1.25e-06
   },
   "qwencloud/qwen3.6-flash-2026-04-16": {
     "litellm_provider": "qwencloud",
@@ -23369,7 +23619,11 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 2.5e-07,
+    "output_cost_per_token": 1.5e-06,
+    "input_cost_per_token_above_256k_tokens": 1e-06,
+    "output_cost_per_token_above_256k_tokens": 4e-06
   },
   "qwencloud/qwen3.5-flash": {
     "cache_creation_input_token_cost": 1.25e-07,
@@ -23451,7 +23705,17 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 5e-07,
+    "cache_read_input_token_cost": 8e-08,
+    "explicit_cache_read_input_token_cost": 4e-08,
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_reasoning_token": 4e-06,
+    "output_cost_per_token": 1.2e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 3.6e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 2.4e-07,
+    "cache_creation_input_token_cost_above_256k_tokens": 1.5e-06
   },
   "qwencloud/qwen-plus-2025-12-01": {
     "litellm_provider": "qwencloud",
@@ -23479,7 +23743,12 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_reasoning_token": 4e-06,
+    "output_cost_per_token": 1.2e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 3.6e-06
   },
   "qwencloud/qwen-plus-2025-01-25": {
     "input_cost_per_token": 4e-07,
@@ -23547,7 +23816,12 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_reasoning_token": 4e-06,
+    "output_cost_per_token": 1.2e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 3.6e-06
   },
   "qwencloud/qwen-plus-2025-09-11": {
     "litellm_provider": "qwencloud",
@@ -23577,7 +23851,12 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_reasoning_token": 4e-06,
+    "output_cost_per_token": 1.2e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 3.6e-06
   },
   "qwencloud/qwen-plus-latest": {
     "litellm_provider": "qwencloud",
@@ -23607,7 +23886,12 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_reasoning_token": 4e-06,
+    "output_cost_per_token": 1.2e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 3.6e-06
   },
   "qwencloud/qwen-turbo": {
     "input_cost_per_token": 5e-08,
@@ -23725,7 +24009,24 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 3.75e-07,
+    "cache_read_input_token_cost": 6e-08,
+    "explicit_cache_read_input_token_cost": 3e-08,
+    "input_cost_per_token": 3e-07,
+    "output_cost_per_token": 1.5e-06,
+    "input_cost_per_token_above_32k_tokens": 5e-07,
+    "output_cost_per_token_above_32k_tokens": 2.5e-06,
+    "cache_read_input_token_cost_above_32k_tokens": 1e-07,
+    "cache_creation_input_token_cost_above_32k_tokens": 6.25e-07,
+    "input_cost_per_token_above_128k_tokens": 8e-07,
+    "output_cost_per_token_above_128k_tokens": 4e-06,
+    "cache_read_input_token_cost_above_128k_tokens": 1.6e-07,
+    "cache_creation_input_token_cost_above_128k_tokens": 1e-06,
+    "input_cost_per_token_above_256k_tokens": 1.6e-06,
+    "output_cost_per_token_above_256k_tokens": 9.6e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 3.2e-07,
+    "cache_creation_input_token_cost_above_256k_tokens": 2e-06
   },
   "qwencloud/qwen3-coder-flash-2025-07-28": {
     "litellm_provider": "qwencloud",
@@ -23769,7 +24070,15 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 3e-07,
+    "output_cost_per_token": 1.5e-06,
+    "input_cost_per_token_above_32k_tokens": 5e-07,
+    "output_cost_per_token_above_32k_tokens": 2.5e-06,
+    "input_cost_per_token_above_128k_tokens": 8e-07,
+    "output_cost_per_token_above_128k_tokens": 4e-06,
+    "input_cost_per_token_above_256k_tokens": 1.6e-06,
+    "output_cost_per_token_above_256k_tokens": 9.6e-06
   },
   "qwencloud/qwen3-coder-plus": {
     "litellm_provider": "qwencloud",
@@ -23817,7 +24126,19 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_read_input_token_cost": 1e-07,
+    "input_cost_per_token": 1e-06,
+    "output_cost_per_token": 5e-06,
+    "input_cost_per_token_above_32k_tokens": 1.8e-06,
+    "output_cost_per_token_above_32k_tokens": 9e-06,
+    "cache_read_input_token_cost_above_32k_tokens": 1.8e-07,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05,
+    "cache_read_input_token_cost_above_128k_tokens": 3e-07,
+    "input_cost_per_token_above_256k_tokens": 6e-06,
+    "output_cost_per_token_above_256k_tokens": 6e-05,
+    "cache_read_input_token_cost_above_256k_tokens": 6e-07
   },
   "qwencloud/qwen3-coder-plus-2025-07-22": {
     "litellm_provider": "qwencloud",
@@ -23861,7 +24182,15 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 1e-06,
+    "output_cost_per_token": 5e-06,
+    "input_cost_per_token_above_32k_tokens": 1.8e-06,
+    "output_cost_per_token_above_32k_tokens": 9e-06,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05,
+    "input_cost_per_token_above_256k_tokens": 6e-06,
+    "output_cost_per_token_above_256k_tokens": 6e-05
   },
   "qwencloud/qwen3-max-preview": {
     "litellm_provider": "qwencloud",
@@ -23897,7 +24226,13 @@
           252000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 1.2e-06,
+    "output_cost_per_token": 6e-06,
+    "input_cost_per_token_above_32k_tokens": 2.4e-06,
+    "output_cost_per_token_above_32k_tokens": 1.2e-05,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05
   },
   "qwencloud/qwen3-max": {
     "litellm_provider": "qwencloud",
@@ -23933,7 +24268,13 @@
           252000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 1.2e-06,
+    "output_cost_per_token": 6e-06,
+    "input_cost_per_token_above_32k_tokens": 2.4e-06,
+    "output_cost_per_token_above_32k_tokens": 1.2e-05,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05
   },
   "qwencloud/qwen3-max-2026-01-23": {
     "litellm_provider": "qwencloud",
@@ -23969,7 +24310,13 @@
           252000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 1.2e-06,
+    "output_cost_per_token": 6e-06,
+    "input_cost_per_token_above_32k_tokens": 2.4e-06,
+    "output_cost_per_token_above_32k_tokens": 1.2e-05,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05
   },
   "qwencloud/qwen3-next-80b-a3b-instruct": {
     "input_cost_per_token": 1.5e-07,
@@ -24089,7 +24436,20 @@
           256000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 2.5e-07,
+    "cache_read_input_token_cost": 4e-08,
+    "explicit_cache_read_input_token_cost": 2e-08,
+    "input_cost_per_token": 2e-07,
+    "output_cost_per_token": 1.6e-06,
+    "input_cost_per_token_above_32k_tokens": 3e-07,
+    "output_cost_per_token_above_32k_tokens": 2.4e-06,
+    "cache_read_input_token_cost_above_32k_tokens": 6e-08,
+    "cache_creation_input_token_cost_above_32k_tokens": 3.75e-07,
+    "input_cost_per_token_above_128k_tokens": 6e-07,
+    "output_cost_per_token_above_128k_tokens": 4.8e-06,
+    "cache_read_input_token_cost_above_128k_tokens": 1.2e-07,
+    "cache_creation_input_token_cost_above_128k_tokens": 7.5e-07
   },
   "qwencloud/qwen3.5-plus": {
     "litellm_provider": "qwencloud",
@@ -24123,7 +24483,14 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 5e-07,
+    "explicit_cache_read_input_token_cost": 4e-08,
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_token": 2.4e-06,
+    "input_cost_per_token_above_256k_tokens": 5e-07,
+    "output_cost_per_token_above_256k_tokens": 3e-06,
+    "cache_creation_input_token_cost_above_256k_tokens": 6.25e-07
   },
   "qwencloud/qwen3.5-plus-2026-04-20": {
     "litellm_provider": "qwencloud",
@@ -24158,7 +24525,14 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 5e-07,
+    "explicit_cache_read_input_token_cost": 4e-08,
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_token": 2.4e-06,
+    "input_cost_per_token_above_256k_tokens": 5e-07,
+    "output_cost_per_token_above_256k_tokens": 3e-06,
+    "cache_creation_input_token_cost_above_256k_tokens": 6.25e-07
   },
   "qwencloud/qwen3.5-plus-2026-02-15": {
     "litellm_provider": "qwencloud",
@@ -24188,7 +24562,11 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_token": 2.4e-06,
+    "input_cost_per_token_above_256k_tokens": 5e-07,
+    "output_cost_per_token_above_256k_tokens": 3e-06
   },
   "qwencloud/qwen3.7-max": {
     "cache_creation_input_token_cost": 3.125e-06,
@@ -24276,7 +24654,16 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 5e-07,
+    "cache_read_input_token_cost": 8e-08,
+    "explicit_cache_read_input_token_cost": 4e-08,
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_token": 1.6e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 4.8e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 2.4e-07,
+    "cache_creation_input_token_cost_above_256k_tokens": 1.5e-06
   },
   "qwencloud/qwen3.7-plus-2026-05-26": {
     "litellm_provider": "qwencloud",
@@ -24313,7 +24700,16 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 5e-07,
+    "cache_read_input_token_cost": 8e-08,
+    "explicit_cache_read_input_token_cost": 4e-08,
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_token": 1.6e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 4.8e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 2.4e-07,
+    "cache_creation_input_token_cost_above_256k_tokens": 1.5e-06
   },
   "qwencloud/qwen3.6-plus": {
     "litellm_provider": "qwencloud",
@@ -24348,7 +24744,14 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 6.25e-07,
+    "explicit_cache_read_input_token_cost": 5e-08,
+    "input_cost_per_token": 5e-07,
+    "output_cost_per_token": 3e-06,
+    "input_cost_per_token_above_256k_tokens": 2e-06,
+    "output_cost_per_token_above_256k_tokens": 6e-06,
+    "cache_creation_input_token_cost_above_256k_tokens": 2.5e-06
   },
   "qwencloud/qwen3.6-plus-2026-04-02": {
     "litellm_provider": "qwencloud",
@@ -24378,7 +24781,11 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 5e-07,
+    "output_cost_per_token": 3e-06,
+    "input_cost_per_token_above_256k_tokens": 2e-06,
+    "output_cost_per_token_above_256k_tokens": 6e-06
   },
   "qwencloud/qwen3.8-max": {
     "cache_read_input_token_cost": 2.5e-07,
@@ -24931,7 +25338,16 @@
           200000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 1.03125e-06,
+    "cache_read_input_token_cost": 1.65e-07,
+    "explicit_cache_read_input_token_cost": 8.25e-08,
+    "input_cost_per_token": 8.25e-07,
+    "output_cost_per_token": 3.301e-06,
+    "input_cost_per_token_above_32k_tokens": 1.1e-06,
+    "output_cost_per_token_above_32k_tokens": 3.851e-06,
+    "cache_read_input_token_cost_above_32k_tokens": 2.2e-07,
+    "cache_creation_input_token_cost_above_32k_tokens": 1.375e-06
   },
   "qwen_ai_platform/glm-5.2": {
     "cache_read_input_token_cost": 2.75e-07,
@@ -25121,7 +25537,20 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 2.75e-08,
+    "cache_read_input_token_cost": 4.4e-09,
+    "explicit_cache_read_input_token_cost": 2.2e-09,
+    "input_cost_per_token": 2.2e-08,
+    "output_cost_per_token": 2.16e-07,
+    "input_cost_per_token_above_128k_tokens": 8.7e-08,
+    "output_cost_per_token_above_128k_tokens": 8.61e-07,
+    "cache_read_input_token_cost_above_128k_tokens": 1.74e-08,
+    "cache_creation_input_token_cost_above_128k_tokens": 1.0875e-07,
+    "input_cost_per_token_above_256k_tokens": 1.73e-07,
+    "output_cost_per_token_above_256k_tokens": 1.721e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 3.46e-08,
+    "cache_creation_input_token_cost_above_256k_tokens": 2.1625e-07
   },
   "qwen_ai_platform/qwen-flash-2025-07-28": {
     "litellm_provider": "qwen_ai_platform",
@@ -25157,7 +25586,13 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 2.2e-08,
+    "output_cost_per_token": 2.16e-07,
+    "input_cost_per_token_above_128k_tokens": 8.7e-08,
+    "output_cost_per_token_above_128k_tokens": 8.61e-07,
+    "input_cost_per_token_above_256k_tokens": 1.73e-07,
+    "output_cost_per_token_above_256k_tokens": 1.721e-06
   },
   "qwen_ai_platform/qwen3.7-flash": {
     "litellm_provider": "qwen_ai_platform",
@@ -25205,7 +25640,20 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 3.5e-08,
+    "cache_read_input_token_cost": 5.6e-09,
+    "explicit_cache_read_input_token_cost": 2.8e-09,
+    "input_cost_per_token": 2.8e-08,
+    "output_cost_per_token": 1.1e-07,
+    "input_cost_per_token_above_32k_tokens": 8.3e-08,
+    "output_cost_per_token_above_32k_tokens": 3.3e-07,
+    "cache_read_input_token_cost_above_32k_tokens": 1.66e-08,
+    "cache_creation_input_token_cost_above_32k_tokens": 1.0375e-07,
+    "input_cost_per_token_above_256k_tokens": 1.65e-07,
+    "output_cost_per_token_above_256k_tokens": 6.6e-07,
+    "cache_read_input_token_cost_above_256k_tokens": 3.3e-08,
+    "cache_creation_input_token_cost_above_256k_tokens": 2.0625e-07
   },
   "qwen_ai_platform/qwen3.7-flash-2026-07-15": {
     "litellm_provider": "qwen_ai_platform",
@@ -25253,7 +25701,20 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 3.5e-08,
+    "cache_read_input_token_cost": 5.6e-09,
+    "explicit_cache_read_input_token_cost": 2.8e-09,
+    "input_cost_per_token": 2.8e-08,
+    "output_cost_per_token": 1.1e-07,
+    "input_cost_per_token_above_32k_tokens": 8.3e-08,
+    "output_cost_per_token_above_32k_tokens": 3.3e-07,
+    "cache_read_input_token_cost_above_32k_tokens": 1.66e-08,
+    "cache_creation_input_token_cost_above_32k_tokens": 1.0375e-07,
+    "input_cost_per_token_above_256k_tokens": 1.65e-07,
+    "output_cost_per_token_above_256k_tokens": 6.6e-07,
+    "cache_read_input_token_cost_above_256k_tokens": 3.3e-08,
+    "cache_creation_input_token_cost_above_256k_tokens": 2.0625e-07
   },
   "qwen_ai_platform/qwen3.6-flash": {
     "litellm_provider": "qwen_ai_platform",
@@ -25288,7 +25749,14 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 2.0625e-07,
+    "explicit_cache_read_input_token_cost": 1.65e-08,
+    "input_cost_per_token": 1.65e-07,
+    "output_cost_per_token": 9.9e-07,
+    "input_cost_per_token_above_256k_tokens": 6.6e-07,
+    "output_cost_per_token_above_256k_tokens": 3.961e-06,
+    "cache_creation_input_token_cost_above_256k_tokens": 8.25e-07
   },
   "qwen_ai_platform/qwen3.6-flash-2026-04-16": {
     "litellm_provider": "qwen_ai_platform",
@@ -25318,7 +25786,11 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 1.65e-07,
+    "output_cost_per_token": 9.9e-07,
+    "input_cost_per_token_above_256k_tokens": 6.6e-07,
+    "output_cost_per_token_above_256k_tokens": 3.961e-06
   },
   "qwen_ai_platform/qwen3.5-flash": {
     "litellm_provider": "qwen_ai_platform",
@@ -25363,7 +25835,17 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 3.625e-08,
+    "explicit_cache_read_input_token_cost": 2.9e-09,
+    "input_cost_per_token": 2.9e-08,
+    "output_cost_per_token": 2.87e-07,
+    "input_cost_per_token_above_128k_tokens": 1.15e-07,
+    "output_cost_per_token_above_128k_tokens": 1.147e-06,
+    "cache_creation_input_token_cost_above_128k_tokens": 1.4375e-07,
+    "input_cost_per_token_above_256k_tokens": 1.72e-07,
+    "output_cost_per_token_above_256k_tokens": 1.72e-06,
+    "cache_creation_input_token_cost_above_256k_tokens": 2.15e-07
   },
   "qwen_ai_platform/qwen3.5-flash-2026-02-23": {
     "litellm_provider": "qwen_ai_platform",
@@ -25401,7 +25883,13 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 2.9e-08,
+    "output_cost_per_token": 2.87e-07,
+    "input_cost_per_token_above_128k_tokens": 1.15e-07,
+    "output_cost_per_token_above_128k_tokens": 1.147e-06,
+    "input_cost_per_token_above_256k_tokens": 1.72e-07,
+    "output_cost_per_token_above_256k_tokens": 1.72e-06
   },
   "qwen_ai_platform/qwen-max": {
     "cache_read_input_token_cost": 6.9e-08,
@@ -25464,7 +25952,21 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 1.4375e-07,
+    "cache_read_input_token_cost": 2.3e-08,
+    "explicit_cache_read_input_token_cost": 1.15e-08,
+    "input_cost_per_token": 1.15e-07,
+    "output_cost_per_reasoning_token": 1.147e-06,
+    "output_cost_per_token": 2.87e-07,
+    "input_cost_per_token_above_128k_tokens": 3.45e-07,
+    "output_cost_per_token_above_128k_tokens": 2.868e-06,
+    "cache_read_input_token_cost_above_128k_tokens": 6.9e-08,
+    "cache_creation_input_token_cost_above_128k_tokens": 4.3125e-07,
+    "input_cost_per_token_above_256k_tokens": 6.89e-07,
+    "output_cost_per_token_above_256k_tokens": 6.881e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 1.378e-07,
+    "cache_creation_input_token_cost_above_256k_tokens": 8.6125e-07
   },
   "qwen_ai_platform/qwen-plus-2025-12-01": {
     "litellm_provider": "qwen_ai_platform",
@@ -25503,7 +26005,14 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 1.15e-07,
+    "output_cost_per_reasoning_token": 1.147e-06,
+    "output_cost_per_token": 2.87e-07,
+    "input_cost_per_token_above_128k_tokens": 3.45e-07,
+    "output_cost_per_token_above_128k_tokens": 2.868e-06,
+    "input_cost_per_token_above_256k_tokens": 6.89e-07,
+    "output_cost_per_token_above_256k_tokens": 6.881e-06
   },
   "qwen_ai_platform/qwen-plus-2025-01-25": {
     "input_cost_per_token": 1.15e-07,
@@ -25571,7 +26080,12 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_reasoning_token": 4e-06,
+    "output_cost_per_token": 1.2e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 3.6e-06
   },
   "qwen_ai_platform/qwen-plus-2025-09-11": {
     "litellm_provider": "qwen_ai_platform",
@@ -25601,7 +26115,12 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 4e-07,
+    "output_cost_per_reasoning_token": 4e-06,
+    "output_cost_per_token": 1.2e-06,
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 3.6e-06
   },
   "qwen_ai_platform/qwen-plus-latest": {
     "litellm_provider": "qwen_ai_platform",
@@ -25640,7 +26159,14 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 1.15e-07,
+    "output_cost_per_reasoning_token": 1.147e-06,
+    "output_cost_per_token": 2.87e-07,
+    "input_cost_per_token_above_128k_tokens": 3.45e-07,
+    "output_cost_per_token_above_128k_tokens": 2.868e-06,
+    "input_cost_per_token_above_256k_tokens": 6.89e-07,
+    "output_cost_per_token_above_256k_tokens": 6.881e-06
   },
   "qwen_ai_platform/qwen-turbo": {
     "input_cost_per_token": 5e-08,
@@ -25758,7 +26284,24 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 1.8e-07,
+    "cache_read_input_token_cost": 2.88e-08,
+    "explicit_cache_read_input_token_cost": 1.44e-08,
+    "input_cost_per_token": 1.44e-07,
+    "output_cost_per_token": 5.74e-07,
+    "input_cost_per_token_above_32k_tokens": 2.16e-07,
+    "output_cost_per_token_above_32k_tokens": 8.61e-07,
+    "cache_read_input_token_cost_above_32k_tokens": 4.32e-08,
+    "cache_creation_input_token_cost_above_32k_tokens": 2.7e-07,
+    "input_cost_per_token_above_128k_tokens": 3.59e-07,
+    "output_cost_per_token_above_128k_tokens": 1.434e-06,
+    "cache_read_input_token_cost_above_128k_tokens": 7.18e-08,
+    "cache_creation_input_token_cost_above_128k_tokens": 4.4875e-07,
+    "input_cost_per_token_above_256k_tokens": 7.17e-07,
+    "output_cost_per_token_above_256k_tokens": 3.584e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 1.434e-07,
+    "cache_creation_input_token_cost_above_256k_tokens": 8.9625e-07
   },
   "qwen_ai_platform/qwen3-coder-flash-2025-07-28": {
     "litellm_provider": "qwen_ai_platform",
@@ -25802,7 +26345,15 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 1.44e-07,
+    "output_cost_per_token": 5.74e-07,
+    "input_cost_per_token_above_32k_tokens": 2.16e-07,
+    "output_cost_per_token_above_32k_tokens": 8.61e-07,
+    "input_cost_per_token_above_128k_tokens": 3.59e-07,
+    "output_cost_per_token_above_128k_tokens": 1.434e-06,
+    "input_cost_per_token_above_256k_tokens": 7.17e-07,
+    "output_cost_per_token_above_256k_tokens": 3.584e-06
   },
   "qwen_ai_platform/qwen3-coder-plus": {
     "litellm_provider": "qwen_ai_platform",
@@ -25850,7 +26401,19 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_read_input_token_cost": 1e-07,
+    "input_cost_per_token": 1e-06,
+    "output_cost_per_token": 5e-06,
+    "input_cost_per_token_above_32k_tokens": 1.8e-06,
+    "output_cost_per_token_above_32k_tokens": 9e-06,
+    "cache_read_input_token_cost_above_32k_tokens": 1.8e-07,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05,
+    "cache_read_input_token_cost_above_128k_tokens": 3e-07,
+    "input_cost_per_token_above_256k_tokens": 6e-06,
+    "output_cost_per_token_above_256k_tokens": 6e-05,
+    "cache_read_input_token_cost_above_256k_tokens": 6e-07
   },
   "qwen_ai_platform/qwen3-coder-plus-2025-07-22": {
     "litellm_provider": "qwen_ai_platform",
@@ -25894,7 +26457,15 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 1e-06,
+    "output_cost_per_token": 5e-06,
+    "input_cost_per_token_above_32k_tokens": 1.8e-06,
+    "output_cost_per_token_above_32k_tokens": 9e-06,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05,
+    "input_cost_per_token_above_256k_tokens": 6e-06,
+    "output_cost_per_token_above_256k_tokens": 6e-05
   },
   "qwen_ai_platform/qwen3-max-preview": {
     "litellm_provider": "qwen_ai_platform",
@@ -25930,7 +26501,13 @@
           252000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 1.2e-06,
+    "output_cost_per_token": 6e-06,
+    "input_cost_per_token_above_32k_tokens": 2.4e-06,
+    "output_cost_per_token_above_32k_tokens": 1.2e-05,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05
   },
   "qwen_ai_platform/qwen3-max": {
     "litellm_provider": "qwen_ai_platform",
@@ -25966,7 +26543,13 @@
           252000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 1.2e-06,
+    "output_cost_per_token": 6e-06,
+    "input_cost_per_token_above_32k_tokens": 2.4e-06,
+    "output_cost_per_token_above_32k_tokens": 1.2e-05,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05
   },
   "qwen_ai_platform/qwen3-max-2026-01-23": {
     "litellm_provider": "qwen_ai_platform",
@@ -26002,7 +26585,13 @@
           252000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 1.2e-06,
+    "output_cost_per_token": 6e-06,
+    "input_cost_per_token_above_32k_tokens": 2.4e-06,
+    "output_cost_per_token_above_32k_tokens": 1.2e-05,
+    "input_cost_per_token_above_128k_tokens": 3e-06,
+    "output_cost_per_token_above_128k_tokens": 1.5e-05
   },
   "qwen_ai_platform/qwen3-next-80b-a3b-instruct": {
     "input_cost_per_token": 1.5e-07,
@@ -26122,7 +26711,20 @@
           256000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 1.7875e-07,
+    "cache_read_input_token_cost": 2.86e-08,
+    "explicit_cache_read_input_token_cost": 1.43e-08,
+    "input_cost_per_token": 1.43e-07,
+    "output_cost_per_token": 1.434e-06,
+    "input_cost_per_token_above_32k_tokens": 2.15e-07,
+    "output_cost_per_token_above_32k_tokens": 2.15e-06,
+    "cache_read_input_token_cost_above_32k_tokens": 4.3e-08,
+    "cache_creation_input_token_cost_above_32k_tokens": 2.6875e-07,
+    "input_cost_per_token_above_128k_tokens": 4.3e-07,
+    "output_cost_per_token_above_128k_tokens": 4.301e-06,
+    "cache_read_input_token_cost_above_128k_tokens": 8.6e-08,
+    "cache_creation_input_token_cost_above_128k_tokens": 5.375e-07
   },
   "qwen_ai_platform/qwen3.5-plus": {
     "litellm_provider": "qwen_ai_platform",
@@ -26166,7 +26768,17 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 1.4375e-07,
+    "explicit_cache_read_input_token_cost": 1.15e-08,
+    "input_cost_per_token": 1.15e-07,
+    "output_cost_per_token": 6.88e-07,
+    "input_cost_per_token_above_128k_tokens": 2.87e-07,
+    "output_cost_per_token_above_128k_tokens": 1.72e-06,
+    "cache_creation_input_token_cost_above_128k_tokens": 3.5875e-07,
+    "input_cost_per_token_above_256k_tokens": 5.73e-07,
+    "output_cost_per_token_above_256k_tokens": 3.44e-06,
+    "cache_creation_input_token_cost_above_256k_tokens": 7.1625e-07
   },
   "qwen_ai_platform/qwen3.5-plus-2026-04-20": {
     "litellm_provider": "qwen_ai_platform",
@@ -26211,7 +26823,17 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 1.4375e-07,
+    "explicit_cache_read_input_token_cost": 1.15e-08,
+    "input_cost_per_token": 1.15e-07,
+    "output_cost_per_token": 6.88e-07,
+    "input_cost_per_token_above_128k_tokens": 2.87e-07,
+    "output_cost_per_token_above_128k_tokens": 1.72e-06,
+    "cache_creation_input_token_cost_above_128k_tokens": 3.5875e-07,
+    "input_cost_per_token_above_256k_tokens": 5.73e-07,
+    "output_cost_per_token_above_256k_tokens": 3.44e-06,
+    "cache_creation_input_token_cost_above_256k_tokens": 7.1625e-07
   },
   "qwen_ai_platform/qwen3.5-plus-2026-02-15": {
     "litellm_provider": "qwen_ai_platform",
@@ -26249,7 +26871,13 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 1.15e-07,
+    "output_cost_per_token": 6.88e-07,
+    "input_cost_per_token_above_128k_tokens": 2.87e-07,
+    "output_cost_per_token_above_128k_tokens": 1.72e-06,
+    "input_cost_per_token_above_256k_tokens": 5.73e-07,
+    "output_cost_per_token_above_256k_tokens": 3.44e-06
   },
   "qwen_ai_platform/qwen3.7-max": {
     "cache_creation_input_token_cost": 2.0625e-06,
@@ -26337,7 +26965,16 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 3.45e-07,
+    "cache_read_input_token_cost": 5.52e-08,
+    "explicit_cache_read_input_token_cost": 2.76e-08,
+    "input_cost_per_token": 2.76e-07,
+    "output_cost_per_token": 1.101e-06,
+    "input_cost_per_token_above_256k_tokens": 8.26e-07,
+    "output_cost_per_token_above_256k_tokens": 3.301e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 1.652e-07,
+    "cache_creation_input_token_cost_above_256k_tokens": 1.0325e-06
   },
   "qwen_ai_platform/qwen3.7-plus-2026-05-26": {
     "litellm_provider": "qwen_ai_platform",
@@ -26374,7 +27011,16 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 3.45e-07,
+    "cache_read_input_token_cost": 5.52e-08,
+    "explicit_cache_read_input_token_cost": 2.76e-08,
+    "input_cost_per_token": 2.76e-07,
+    "output_cost_per_token": 1.101e-06,
+    "input_cost_per_token_above_256k_tokens": 8.26e-07,
+    "output_cost_per_token_above_256k_tokens": 3.301e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 1.652e-07,
+    "cache_creation_input_token_cost_above_256k_tokens": 1.0325e-06
   },
   "qwen_ai_platform/qwen3.6-plus": {
     "litellm_provider": "qwen_ai_platform",
@@ -26409,7 +27055,14 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "cache_creation_input_token_cost": 3.45e-07,
+    "explicit_cache_read_input_token_cost": 2.76e-08,
+    "input_cost_per_token": 2.76e-07,
+    "output_cost_per_token": 1.651e-06,
+    "input_cost_per_token_above_256k_tokens": 1.101e-06,
+    "output_cost_per_token_above_256k_tokens": 6.602e-06,
+    "cache_creation_input_token_cost_above_256k_tokens": 1.37625e-06
   },
   "qwen_ai_platform/qwen3.6-plus-2026-04-02": {
     "litellm_provider": "qwen_ai_platform",
@@ -26439,7 +27092,11 @@
           1000000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 2.76e-07,
+    "output_cost_per_token": 1.651e-06,
+    "input_cost_per_token_above_256k_tokens": 1.101e-06,
+    "output_cost_per_token_above_256k_tokens": 6.602e-06
   },
   "qwen_ai_platform/qwen3.8-max": {
     "cache_read_input_token_cost": 2.5e-07,
@@ -70671,7 +71328,13 @@
           256000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 4.6e-07,
+    "output_cost_per_token": 2.3e-06,
+    "input_cost_per_token_above_32k_tokens": 7e-07,
+    "output_cost_per_token_above_32k_tokens": 3.5e-06,
+    "input_cost_per_token_above_128k_tokens": 1.4e-06,
+    "output_cost_per_token_above_128k_tokens": 7e-06
   },
   "volcengine/doubao-seed-2-1-pro-260628": {
     "cache_read_input_token_cost": 1.725e-07,
@@ -70771,7 +71434,13 @@
           256000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 8.7e-08,
+    "output_cost_per_token": 5.2e-07,
+    "input_cost_per_token_above_32k_tokens": 1.3e-07,
+    "output_cost_per_token_above_32k_tokens": 7.8e-07,
+    "input_cost_per_token_above_128k_tokens": 2.6e-07,
+    "output_cost_per_token_above_128k_tokens": 1.6e-06
   },
   "volcengine/doubao-seed-2-0-mini-260215": {
     "litellm_provider": "volcengine",
@@ -70808,7 +71477,13 @@
           256000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 2.9e-08,
+    "output_cost_per_token": 2.9e-07,
+    "input_cost_per_token_above_32k_tokens": 5.8e-08,
+    "output_cost_per_token_above_32k_tokens": 5.8e-07,
+    "input_cost_per_token_above_128k_tokens": 1.2e-07,
+    "output_cost_per_token_above_128k_tokens": 1.2e-06
   },
   "volcengine/doubao-seed-2-0-code-preview-260215": {
     "litellm_provider": "volcengine",
@@ -70845,7 +71520,13 @@
           256000.0
         ]
       }
-    ]
+    ],
+    "input_cost_per_token": 4.6e-07,
+    "output_cost_per_token": 2.3e-06,
+    "input_cost_per_token_above_32k_tokens": 7e-07,
+    "output_cost_per_token_above_32k_tokens": 3.5e-06,
+    "input_cost_per_token_above_128k_tokens": 1.4e-06,
+    "output_cost_per_token_above_128k_tokens": 7e-06
   },
   "volcengine/doubao-seedance-2-5-260628": {
     "litellm_provider": "volcengine",
@@ -92474,7 +93155,10 @@
         "cache_read_input_token_cost": 1e-06
       }
     ],
-    "source": "https://opencode.ai/v2/docs/console/go/"
+    "source": "https://opencode.ai/v2/docs/console/go/",
+    "input_cost_per_token_above_200k_tokens": 4e-06,
+    "output_cost_per_token_above_200k_tokens": 1.2e-05,
+    "cache_read_input_token_cost_above_200k_tokens": 1e-06
   },
   "opencode_go/gpt-6-luna": {
     "litellm_provider": "opencode_go",
@@ -92516,7 +93200,11 @@
       }
     ],
     "source": "https://opencode.ai/v2/docs/console/go/",
-    "cache_creation_input_token_cost_above_12hr": 2.5e-07
+    "cache_creation_input_token_cost_above_12hr": 2.5e-07,
+    "input_cost_per_token_above_272k_tokens": 2.0000000000000002e-07,
+    "output_cost_per_token_above_272k_tokens": 7.5e-07,
+    "cache_read_input_token_cost_above_272k_tokens": 2e-08,
+    "cache_creation_input_token_cost_above_272k_tokens": 2.5e-07
   },
   "opencode_go/gpt-5.6-luna": {
     "litellm_provider": "opencode_go",
@@ -92558,7 +93246,11 @@
       }
     ],
     "source": "https://opencode.ai/v2/docs/console/go/",
-    "cache_creation_input_token_cost_above_12hr": 5e-07
+    "cache_creation_input_token_cost_above_12hr": 5e-07,
+    "input_cost_per_token_above_272k_tokens": 4.0000000000000003e-07,
+    "output_cost_per_token_above_272k_tokens": 1.8000000000000001e-06,
+    "cache_read_input_token_cost_above_272k_tokens": 4e-08,
+    "cache_creation_input_token_cost_above_272k_tokens": 5e-07
   },
   "opencode_go/claude-haiku-5-5": {
     "litellm_provider": "opencode_go",
@@ -92598,7 +93290,11 @@
         "cache_creation_input_token_cost": 6.25e-07
       }
     ],
-    "source": "https://opencode.ai/v2/docs/console/go/"
+    "source": "https://opencode.ai/v2/docs/console/go/",
+    "input_cost_per_token_above_100k_tokens": 5e-07,
+    "output_cost_per_token_above_100k_tokens": 2.5e-06,
+    "cache_read_input_token_cost_above_100k_tokens": 5.0000000000000004e-08,
+    "cache_creation_input_token_cost_above_100k_tokens": 6.25e-07
   },
   "opencode_go/gemini-4-argon": {
     "litellm_provider": "opencode_go",
@@ -92860,7 +93556,10 @@
         "output_cost_per_token": 2.4e-06,
         "cache_read_input_token_cost": 1.2e-07
       }
-    ]
+    ],
+    "input_cost_per_token_above_512k_tokens": 6e-07,
+    "output_cost_per_token_above_512k_tokens": 2.4e-06,
+    "cache_read_input_token_cost_above_512k_tokens": 1.2e-07
   },
   "opencode_go/muse-spark-1.3-contributor": {
     "litellm_provider": "opencode_go",
@@ -92965,7 +93664,11 @@
         "cache_creation_input_token_cost": 1.5e-06
       }
     ],
-    "source": "https://opencode.ai/v2/docs/console/go/"
+    "source": "https://opencode.ai/v2/docs/console/go/",
+    "input_cost_per_token_above_256k_tokens": 1.2e-06,
+    "output_cost_per_token_above_256k_tokens": 4.8e-06,
+    "cache_read_input_token_cost_above_256k_tokens": 1.2e-07,
+    "cache_creation_input_token_cost_above_256k_tokens": 1.5e-06
   },
   "bedrock/claude_platform/claude-fable-5": {
     "supports_web_search": true,
@@ -135937,7 +136640,7 @@
     "output_cost_per_token_above_200k_tokens": 1.2e-05,
     "output_cost_per_token_above_200k_tokens_batches": 9.6e-06,
     "output_cost_per_token_batches": 4.8e-06,
-    "source": "https://api.x.ai/v1/language-models",
+    "source": "https://docs.x.ai/developers/pricing",
     "supported_modalities": [
       "text",
       "image"
@@ -135948,7 +136651,10 @@
     "supports_response_schema": true,
     "supports_tool_choice": true,
     "supports_vision": true,
-    "supports_web_search": true
+    "supports_web_search": true,
+    "input_cost_per_token_above_199999_tokens": 4e-06,
+    "output_cost_per_token_above_199999_tokens": 1.2e-05,
+    "cache_read_input_token_cost_above_199999_tokens": 1e-06
   },
   "fal_ai/krea/v3/text-to-image/lora": {
     "litellm_provider": "fal_ai",
@@ -140338,9 +141044,9 @@
     "max_tokens": 131072,
     "max_input_tokens": 131072,
     "max_output_tokens": 65536,
-    "input_cost_per_token": 1.5e-07,
-    "output_cost_per_token": 6e-07,
-    "cache_read_input_token_cost": 7.5e-08,
+    "input_cost_per_token": 3.3e-07,
+    "output_cost_per_token": 7.1e-07,
+    "cache_read_input_token_cost": 1.65e-07,
     "litellm_provider": "groq",
     "mode": "chat",
     "supports_function_calling": true,
@@ -140351,9 +141057,9 @@
     "max_tokens": 131072,
     "max_input_tokens": 131072,
     "max_output_tokens": 65536,
-    "input_cost_per_token": 7.5e-08,
-    "output_cost_per_token": 3e-07,
-    "cache_read_input_token_cost": 3.75e-08,
+    "input_cost_per_token": 1.7e-07,
+    "output_cost_per_token": 3.6e-07,
+    "cache_read_input_token_cost": 9e-08,
     "litellm_provider": "groq",
     "mode": "chat",
     "supports_function_calling": true,
