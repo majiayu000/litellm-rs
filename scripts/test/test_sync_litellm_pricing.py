@@ -1202,6 +1202,12 @@ class OfficialPricingRegressionTests(unittest.TestCase):
             },
         )
 
+    def test_bare_grok_4_6_latest_alias_keeps_inclusive_tiers(self) -> None:
+        latest = self.catalog["xai/grok-4.6-latest"]
+        for field, value in self.catalog["xai/grok-4.6"].items():
+            if "_above_" in field:
+                self.assertEqual(latest.get(field), value, f"xai/grok-4.6-latest.{field}")
+
     def test_issue_1214_mistral_small_4_exact_ids(self) -> None:
         expected = {
             "input_cost_per_token": 0.00000015,
@@ -1456,6 +1462,59 @@ class OffPeakImportTests(unittest.TestCase):
                      self.assertRaisesRegex(SystemExit, "off_peak_pricing"):
                     sync.main()
                 self.assertEqual(before, {path: path.read_bytes() for path in outputs})
+
+
+class TieredPricingImportTests(unittest.TestCase):
+    def tier(self, low: float, high: float, scale: float) -> dict[str, object]:
+        return {"range": [low, high], "input_cost_per_token": 1.0 * scale,
+                "output_cost_per_token": 2.0 * scale, "cache_read_input_token_cost": 0.5 * scale,
+                "output_cost_per_reasoning_token": 3.0 * scale}
+
+    def test_token_tiers_become_runtime_base_rates_and_thresholds(self) -> None:
+        row = {"litellm_provider": "dashscope", "mode": "chat",
+               "tiered_pricing": [self.tier(256000.0, 1000000.0, 3), self.tier(0, 256000.0, 1)]}
+        result = sync.normalize_tiered_pricing("test", row)
+        self.assertNotIn("input_cost_per_token", row)
+        self.assertEqual(result["tiered_pricing"], row["tiered_pricing"])
+        self.assertEqual(result["input_cost_per_token"], 1.0)
+        self.assertEqual(result["output_cost_per_reasoning_token"], 3.0)
+        self.assertEqual(result["input_cost_per_token_above_256k_tokens"], 3.0)
+        self.assertEqual(result["output_cost_per_token_above_256k_tokens"], 6.0)
+        self.assertEqual(result["cache_read_input_token_cost_above_256k_tokens"], 1.5)
+        self.assertNotIn("output_cost_per_reasoning_token_above_256k_tokens", result)
+        self.assertEqual(sync.normalize_tiered_pricing("test", result), result)
+
+    def test_explicit_rates_win_and_non_token_tiers_are_untouched(self) -> None:
+        row = {"input_cost_per_token": 9.0, "input_cost_per_token_above_32k_tokens": 8.0,
+               "tiered_pricing": [self.tier(0, 32000, 1), self.tier(32000, 128000, 2)]}
+        result = sync.normalize_tiered_pricing("test", row)
+        self.assertEqual(result["input_cost_per_token"], 9.0)
+        self.assertEqual(result["input_cost_per_token_above_32k_tokens"], 8.0)
+        self.assertEqual(result["output_cost_per_token_above_32k_tokens"], 4.0)
+        search = {"tiered_pricing": [{"input_cost_per_query": 0.005, "max_results_range": [0, 25]}]}
+        self.assertIs(sync.normalize_tiered_pricing("search", search), search)
+
+    def test_malformed_token_ranges_fail_closed(self) -> None:
+        for tiers in (
+            [self.tier(1, 32000, 1)],
+            [self.tier(0, 32000, 1), self.tier(64000, 128000, 2)],
+            [self.tier(0, 32000, 1), {"max_results_range": [0, 25]}],
+            [{"range": [0, True], "input_cost_per_token": 1.0}],
+            [{"range": [0, math.inf], "input_cost_per_token": 1.0}],
+        ):
+            with self.subTest(tiers=tiers), self.assertRaisesRegex(SystemExit, "tiered_pricing"):
+                sync.normalize_tiered_pricing("test", {"tiered_pricing": tiers})
+
+    def test_catalog_rows_with_token_tiers_have_runtime_rates(self) -> None:
+        catalog = sync.model_entries(sync.load_json(CATALOG_PATH))
+        for model in ("dashscope/qwen-plus", "qwencloud/qwen-plus",
+                      "qwen_ai_platform/qwen-plus", "qwen_ai_platform/glm-5.1"):
+            row = catalog[model]
+            self.assertIn("input_cost_per_token", row, model)
+            self.assertIn("output_cost_per_token", row, model)
+        for model, row in catalog.items():
+            if any(isinstance(tier, dict) and "range" in tier for tier in row.get("tiered_pricing", [])):
+                self.assertEqual(sync.normalize_tiered_pricing(model, row), row, model)
 
 
 if __name__ == "__main__":

@@ -244,6 +244,11 @@ OFFICIAL_OVERRIDE_PATCHES: dict[str, dict[str, Any]] = {
         "source": XAI_SOURCE,
     },
 }
+# Runtime lookup prefers the longest matching key, so a bare `grok-4.6`
+# request prices from the `-latest` alias once upstream lists it.
+OFFICIAL_OVERRIDE_PATCHES["xai/grok-4.6-latest"] = {
+    **OFFICIAL_OVERRIDE_PATCHES["xai/grok-4.6"],
+}
 
 # Fail the update if official exact-ID, cache, or tier coverage disappears.
 # This prevents a source-format change from silently degrading to scalar rates.
@@ -834,6 +839,67 @@ def normalize_off_peak_pricing(model: str, row: dict[str, Any]) -> dict[str, Any
     return converted
 
 
+# Runtime tiers are `<field>_above_<N>_tokens`, applied when prompt_tokens > N.
+TIERED_THRESHOLD_FIELDS = (
+    "input_cost_per_token",
+    "output_cost_per_token",
+    "cache_read_input_token_cost",
+    "cache_creation_input_token_cost",
+)
+
+
+def normalize_tiered_pricing(model: str, row: dict[str, Any]) -> dict[str, Any]:
+    """Lower input-length `tiered_pricing` arrays to runtime-readable fields.
+
+    The runtime ignores the array, so a row that only ships its rates there
+    would bill as unpriced. The tier starting at 0 fills absent base rates;
+    later tiers fill absent thresholds at their lower bound. Explicit scalar
+    rates and thresholds win, and non-token tiers (no `range`) are left alone.
+    """
+    tiers = row.get("tiered_pricing")
+    if not isinstance(tiers, list) or not any(
+        isinstance(tier, dict) and "range" in tier for tier in tiers
+    ):
+        return row
+    bounds: list[tuple[int, float]] = []
+    for tier in tiers:
+        token_range = tier.get("range") if isinstance(tier, dict) else None
+        if (
+            not isinstance(token_range, list)
+            or len(token_range) != 2
+            or any(
+                isinstance(bound, bool)
+                or not isinstance(bound, (int, float))
+                or not math.isfinite(bound)
+                for bound in token_range
+            )
+            or token_range[0] < 0
+            or token_range[1] <= token_range[0]
+            or int(token_range[0]) != token_range[0]
+        ):
+            raise SystemExit(f"{model!r}.tiered_pricing has an invalid token range")
+        bounds.append((int(token_range[0]), token_range[1]))
+    order = sorted(range(len(tiers)), key=lambda index: bounds[index][0])
+    if bounds[order[0]][0] != 0 or any(
+        bounds[current][1] != bounds[following][0]
+        for current, following in zip(order, order[1:])
+    ):
+        raise SystemExit(
+            f"{model!r}.tiered_pricing token ranges must start at 0 and be contiguous"
+        )
+    converted = dict(row)
+    for field, value in tiers[order[0]].items():
+        if field != "range":
+            converted.setdefault(field, value)
+    for index in order[1:]:
+        lower = bounds[index][0]
+        threshold = f"{lower // 1000}k" if lower % 1000 == 0 else str(lower)
+        for field in TIERED_THRESHOLD_FIELDS:
+            if field in tiers[index]:
+                converted.setdefault(f"{field}_above_{threshold}_tokens", tiers[index][field])
+    return converted
+
+
 def render_catalog(
     source_data: dict[str, Any],
     source_entries: dict[str, dict[str, Any]],
@@ -1059,7 +1125,7 @@ def main() -> int:
         source_sha256,
     )
     for model, row in model_entries(data).items():
-        data[model] = normalize_off_peak_pricing(model, row)
+        data[model] = normalize_tiered_pricing(model, normalize_off_peak_pricing(model, row))
     merged_entries = model_entries(data)
     validate_entries(merged_entries, args.min_models)
     validate_official_contracts(merged_entries, as_of_date)
