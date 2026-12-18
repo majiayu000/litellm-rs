@@ -76,7 +76,7 @@ On macOS, Homebrew installs the release binary from the
 ```bash
 brew install majiayu000/tap/rust-litellm-gateway
 mkdir -p config
-curl -L https://raw.githubusercontent.com/majiayu000/litellm-rs/v0.10.1/config/gateway.dev.yaml.example -o config/gateway.yaml
+curl -fsSL https://raw.githubusercontent.com/majiayu000/litellm-rs/v0.10.1/config/gateway.dev.yaml.example -o config/gateway.yaml
 gateway
 ```
 
@@ -98,7 +98,7 @@ Or install the gateway binary:
 cargo install litellm-rs --version 0.10.1 --locked --bin gateway --no-default-features \
   --features postgres,sqlite,redis,s3,metrics,tracing,websockets,providers-extra,providers-extended,mcp-validation,a2a
 mkdir -p config
-curl -L https://raw.githubusercontent.com/majiayu000/litellm-rs/v0.10.1/config/gateway.dev.yaml.example -o config/gateway.yaml
+curl -fsSL https://raw.githubusercontent.com/majiayu000/litellm-rs/v0.10.1/config/gateway.dev.yaml.example -o config/gateway.yaml
 gateway
 ```
 
