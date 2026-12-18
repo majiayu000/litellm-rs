@@ -70,7 +70,7 @@ fn embedded_default_pricing_catalog_tracks_litellm_scale() {
 
     for model in [
         "gpt-image-2.5-flare",
-        "1024-x-1024/50-steps/bedrock/amazon.nova-canvas-v1:0",
+        "1024-x-1024/50-steps/stability.stable-diffusion-xl-v1",
         "ai21.j2-mid-v1",
         "aiml/flux-pro",
         "azure_ai/gpt-5.5",
@@ -551,9 +551,9 @@ fn extended_pricing_has_current_anthropic_gemini_and_groq_rates() {
             < 1e-12
     );
     assert!(
-        (db.calculate_for_provider("groq", "openai/gpt-oss-120b", &usage) - 0.00045).abs() < 1e-12
+        (db.calculate_for_provider("groq", "openai/gpt-oss-120b", &usage) - 0.000685).abs() < 1e-12
     );
-    assert!((db.calculate_for_provider("groq", "gpt-oss-120b", &usage) - 0.00045).abs() < 1e-12);
+    assert!((db.calculate_for_provider("groq", "gpt-oss-120b", &usage) - 0.000685).abs() < 1e-12);
 
     let Some(whisper) = db.get_model_info("whisper-large-v3-turbo") else {
         panic!("Groq Whisper Turbo ASR pricing entry should exist");
@@ -583,7 +583,7 @@ fn provider_model_listing_does_not_cross_advertise_foreign_prefixed_rows() {
         db.calculate_for_provider("openai", "openai/gpt-oss-120b", &usage),
         0.0
     );
-    assert!((db.calculate_for_provider("groq", "gpt-oss-120b", &usage) - 0.00045).abs() < 1e-12);
+    assert!((db.calculate_for_provider("groq", "gpt-oss-120b", &usage) - 0.000685).abs() < 1e-12);
 }
 
 #[test]
@@ -772,6 +772,23 @@ fn xai_long_context_pricing_is_inclusive_at_200k() {
             );
         }
     }
+}
+
+#[test]
+fn token_tiers_ignore_service_tier_variants() {
+    let mut db = PricingDatabase::default();
+    let mut model = builtin_model("xai", 0.000002, 0.000006, 500_000, 500_000, true, false);
+    for (key, cost) in [
+        ("input_cost_per_token_above_200k_tokens", 0.000004),
+        ("input_cost_per_token_above_200k_tokens_batches", 0.0000032),
+        ("output_cost_per_token_above_200k_tokens_priority", 0.1),
+    ] {
+        model.extra.insert(key.to_string(), serde_json::json!(cost));
+    }
+    db.models.insert("xai/tiered".to_string(), model);
+
+    let cost = db.calculate("xai/tiered", &Usage::new(200_001, 1));
+    assert!((cost - (200_001.0 * 0.000004 + 0.000006)).abs() < 1e-12);
 }
 
 #[test]

@@ -88,9 +88,10 @@ pub fn select_tiered_pricing(pricing: &ModelPricing, usage: &UsageTokens) -> (f6
 /// Extract threshold value from tiered pricing key
 /// e.g., "input_cost_per_token_above_128k_tokens" -> Some(128000.0)
 ///       "input_cost_per_token_above_100_tokens" -> Some(100.0)
+///       "input_cost_per_token_above_128k_tokens_batches" -> None
 fn extract_threshold(key: &str) -> Option<f64> {
-    if let Some(above_part) = key.split("_above_").nth(1)
-        && let Some(threshold_str) = above_part.split("_tokens").next()
+    if let Some((_, above_part)) = key.split_once("_above_")
+        && let Some(threshold_str) = above_part.strip_suffix("_tokens")
     {
         if let Some(number_str) = threshold_str.strip_suffix('k') {
             if let Ok(number) = number_str.parse::<f64>() {
@@ -315,6 +316,32 @@ mod tests {
         assert_eq!(output, 30.0);
         assert_eq!(cache_creation, 40.0);
         assert_eq!(cache_read, 50.0);
+    }
+
+    #[test]
+    fn test_select_tiered_pricing_ignores_service_tier_variants() {
+        let pricing = ModelPricing {
+            input_cost_per_1k_tokens: 1.0,
+            output_cost_per_1k_tokens: 2.0,
+            tiered_pricing: Some(std::collections::HashMap::from([
+                ("input_cost_per_token_above_200k_tokens".to_string(), 10.0),
+                (
+                    "input_cost_per_token_above_200k_tokens_batches".to_string(),
+                    5.0,
+                ),
+                (
+                    "output_cost_per_token_above_200k_tokens_priority".to_string(),
+                    99.0,
+                ),
+            ])),
+            ..Default::default()
+        };
+        let usage = UsageTokens::new(300_000, 1_000);
+
+        let (input, output, _, _) = select_tiered_pricing(&pricing, &usage);
+
+        assert_eq!(input, 10.0);
+        assert_eq!(output, 2.0);
     }
 
     #[test]

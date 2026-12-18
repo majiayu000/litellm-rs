@@ -211,15 +211,19 @@ fn gemini_frontier_prices_follow_december_cutoffs() {
         }
     }
 
-    let reseller = service
-        .calculate_loaded_usage_cost_for_provider_at(
-            "opencode_go",
-            "gemini-4-argon",
-            &usage,
-            redirect,
-        )
-        .unwrap();
-    assert!((reseller.total_cost - 0.30).abs() < 1e-12);
+    // The reseller now lists the post-cutoff rate itself, so pricing before the
+    // cutoff shows whether Google's schedule leaked into its row.
+    for time in [before, redirect] {
+        let reseller = service
+            .calculate_loaded_usage_cost_for_provider_at(
+                "opencode_go",
+                "gemini-4-argon",
+                &usage,
+                time,
+            )
+            .unwrap();
+        assert!((reseller.total_cost - 0.60).abs() < 1e-12, "{time}");
+    }
 }
 
 #[test]

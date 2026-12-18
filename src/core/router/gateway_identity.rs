@@ -325,7 +325,8 @@ mod tests {
 
     #[tokio::test]
     async fn native_xai_unknown_models_bind_unpriced_while_legacy_pricing_remains() {
-        for model in ["grok-4.6-latest", "unknown-xai-model"] {
+        // Upstream now lists grok-4.6-latest, so use an alias it never will.
+        for model in ["grok-4.6-20991231", "unknown-xai-model"] {
             let mut provider = native_xai_provider().await;
             authority()
                 .bind("native-xai", &mut provider, model, None)
