@@ -248,6 +248,42 @@ fn provider_pricing_uses_input_price_when_cache_prices_are_missing() {
 }
 
 #[test]
+fn reasoning_rates_follow_the_prompt_tier_in_both_calculators() {
+    use crate::core::pricing::{PricingDatabase, Usage as DatabaseUsage};
+
+    let service = PricingService::with_embedded_default().unwrap();
+    let database = PricingDatabase::from_default_source().unwrap();
+    let model = "dashscope/qwen-plus";
+    let pricing = crate::core::cost::calculator::get_model_pricing(model, "dashscope").unwrap();
+    assert_eq!(
+        pricing.tiered_pricing.unwrap()["output_cost_per_reasoning_token_above_256k_tokens"],
+        0.012
+    );
+
+    for (prompt, expected) in [(256_000, 0.004), (256_001, 0.012)] {
+        let mut usage = PricingUsage::new(prompt, 1_000);
+        usage.reasoning_tokens = Some(1_000);
+        let cost = service
+            .calculate_loaded_usage_cost_for_provider("dashscope", model, &usage)
+            .unwrap();
+        assert!(
+            (cost.reasoning_cost - expected).abs() < 1e-12,
+            "{prompt}: {cost:?}"
+        );
+
+        let mut tokens = DatabaseUsage::new(prompt, 1_000);
+        let base = database.calculate(model, &tokens);
+        tokens.reasoning_tokens = Some(1_000);
+        let total = database.calculate(model, &tokens);
+        assert!(
+            (total - base - expected).abs() < 1e-12,
+            "{prompt}: {total} - {base}"
+        );
+        assert!((cost.total_cost - total).abs() < 1e-12);
+    }
+}
+
+#[test]
 fn google_effective_usage_prices_each_billable_part_once() {
     let service = PricingService::new(None);
     let mut model = LiteLLMModelInfo {

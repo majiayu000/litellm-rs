@@ -726,7 +726,7 @@ fn model_not_found(provider: &str, model: &str) -> GatewayError {
 }
 
 #[cfg(test)]
-use super::usage_cost::extract_tier_threshold;
+use crate::core::pricing::tiers::extract_tier_threshold;
 
 #[cfg(test)]
 mod amazon_nova_catalog_authority_tests {

@@ -1481,7 +1481,7 @@ class TieredPricingImportTests(unittest.TestCase):
         self.assertEqual(result["input_cost_per_token_above_256k_tokens"], 3.0)
         self.assertEqual(result["output_cost_per_token_above_256k_tokens"], 6.0)
         self.assertEqual(result["cache_read_input_token_cost_above_256k_tokens"], 1.5)
-        self.assertNotIn("output_cost_per_reasoning_token_above_256k_tokens", result)
+        self.assertEqual(result["output_cost_per_reasoning_token_above_256k_tokens"], 9.0)
         self.assertEqual(sync.normalize_tiered_pricing("test", result), result)
 
     def test_explicit_rates_win_and_non_token_tiers_are_untouched(self) -> None:
