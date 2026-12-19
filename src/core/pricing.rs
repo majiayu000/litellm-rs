@@ -8,6 +8,7 @@ use std::path::Path;
 use std::sync::LazyLock;
 use tracing::{error, warn};
 
+pub(crate) mod tiers;
 pub(crate) mod time_of_use;
 
 const EMBEDDED_MODEL_PRICES: &str = include_str!("../../config/model_prices_extended.json");
@@ -305,13 +306,13 @@ impl PricingDatabase {
             .map(|rates| rates.output_cost_per_token)
             .or(pricing.output_cost_per_token)
             .unwrap_or(0.0);
-        let input_cost_per_token = tiered_cost_per_token(
+        let input_cost_per_token = tiers::tiered_cost_per_token(
             pricing,
             base_input_cost,
             "input_cost_per_token_above_",
             usage.prompt_tokens,
         );
-        let output_cost_per_token = tiered_cost_per_token(
+        let output_cost_per_token = tiers::tiered_cost_per_token(
             pricing,
             base_output_cost,
             "output_cost_per_token_above_",
@@ -321,9 +322,7 @@ impl PricingDatabase {
         cost += usage.prompt_tokens as f64 * input_cost_per_token;
         cost += usage.completion_tokens as f64 * output_cost_per_token;
 
-        if let Some(reasoning_tokens) = usage.reasoning_tokens {
-            cost += reasoning_tokens as f64 * extra_f64(pricing, "output_cost_per_reasoning_token");
-        }
+        cost += tiers::reasoning_cost(pricing, usage.prompt_tokens, usage.reasoning_tokens);
 
         cost
     }
@@ -517,51 +516,6 @@ pub(crate) fn normalize_model_key(model: &str) -> &str {
         .rsplit_once('/')
         .map(|(_, model)| model)
         .unwrap_or(model)
-}
-
-fn extra_f64(pricing: &ModelPricing, key: &str) -> f64 {
-    pricing
-        .extra
-        .get(key)
-        .and_then(serde_json::Value::as_f64)
-        .unwrap_or(0.0)
-}
-
-fn tiered_cost_per_token(
-    pricing: &ModelPricing,
-    base_cost: f64,
-    key_prefix: &str,
-    prompt_tokens: u32,
-) -> f64 {
-    pricing
-        .extra
-        .iter()
-        .filter_map(|(key, value)| {
-            if !key.starts_with(key_prefix) {
-                return None;
-            }
-
-            let threshold = extract_tier_threshold(key)?;
-            if prompt_tokens > threshold {
-                value.as_f64().map(|cost| (threshold, cost))
-            } else {
-                None
-            }
-        })
-        .max_by_key(|(threshold, _)| *threshold)
-        .map(|(_, cost)| cost)
-        .unwrap_or(base_cost)
-}
-
-/// Only plain `<field>_above_<N>_tokens` keys are tiers; service-tier variants
-/// such as `..._above_200k_tokens_batches` must not compete with them.
-fn extract_tier_threshold(key: &str) -> Option<u32> {
-    let threshold = key.split_once("_above_")?.1.strip_suffix("_tokens")?;
-    if let Some(number) = threshold.strip_suffix('k') {
-        number.parse::<u32>().ok().map(|value| value * 1000)
-    } else {
-        threshold.parse::<u32>().ok()
-    }
 }
 
 fn price_per_token_to_per_1k(cost_per_token: f64) -> f64 {

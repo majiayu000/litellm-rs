@@ -261,6 +261,7 @@ fn extra_tiered_pricing_per_1k(
         .filter_map(|(key, value)| {
             let is_token_tier = key.starts_with("input_cost_per_token_above_")
                 || key.starts_with("output_cost_per_token_above_")
+                || key.starts_with("output_cost_per_reasoning_token_above_")
                 || key.starts_with("cache_creation_input_token_cost_above_")
                 || key.starts_with("cache_read_input_token_cost_above_");
 

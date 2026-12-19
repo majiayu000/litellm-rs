@@ -3,6 +3,7 @@
 use super::types::{
     CostType, LiteLLMModelInfo, PricingBillingMode, PricingCostBreakdown, PricingUsage,
 };
+use crate::core::pricing::tiers::{reasoning_cost, tiered_cost_per_token};
 use crate::utils::error::gateway_error::{GatewayError, Result};
 use chrono::{DateTime, Utc};
 
@@ -157,8 +158,7 @@ fn calculate_usage_cost_with_rates(
         super::image_pricing::image_token_unit_price(model_info, usage).unwrap_or(0.0);
     let image_cost = usage.image_tokens.unwrap_or(0) as f64 * image_cost_per_token
         + super::image_pricing::output_image_cost(model, model_info, usage)?;
-    let reasoning_cost = usage.reasoning_tokens.unwrap_or(0) as f64
-        * extra_f64(model_info, "output_cost_per_reasoning_token");
+    let reasoning_cost = reasoning_cost(model_info, usage.prompt_tokens, usage.reasoning_tokens);
     let total_cost = input_cost
         + output_cost
         + cache_cost
@@ -323,14 +323,6 @@ fn extra_f64_or(pricing: &LiteLLMModelInfo, key: &str, fallback: f64) -> f64 {
         .unwrap_or(fallback)
 }
 
-fn extra_f64(pricing: &LiteLLMModelInfo, key: &str) -> f64 {
-    pricing
-        .extra
-        .get(key)
-        .and_then(serde_json::Value::as_f64)
-        .unwrap_or(0.0)
-}
-
 fn priced_extra_units(
     pricing: &LiteLLMModelInfo,
     model: &str,
@@ -365,41 +357,6 @@ fn priced_extra_units(
     }
 
     Ok(units as f64 * unit_price)
-}
-
-fn tiered_cost_per_token(
-    pricing: &LiteLLMModelInfo,
-    base_cost: f64,
-    key_prefix: &str,
-    prompt_tokens: u32,
-) -> f64 {
-    pricing
-        .extra
-        .iter()
-        .filter_map(|(key, value)| {
-            let suffix = key.strip_prefix(key_prefix)?;
-            if suffix.contains("_above_") {
-                return None;
-            }
-            let threshold = extract_tier_threshold(key)?;
-            if prompt_tokens > threshold {
-                value.as_f64().map(|cost| (threshold, cost))
-            } else {
-                None
-            }
-        })
-        .max_by_key(|(threshold, _)| *threshold)
-        .map(|(_, cost)| cost)
-        .unwrap_or(base_cost)
-}
-
-pub(super) fn extract_tier_threshold(key: &str) -> Option<u32> {
-    let threshold = key.rsplit_once("_above_")?.1.strip_suffix("_tokens")?;
-    if let Some(number) = threshold.strip_suffix('k') {
-        number.parse::<u32>().ok().map(|value| value * 1000)
-    } else {
-        threshold.parse::<u32>().ok()
-    }
 }
 
 #[cfg(test)]
