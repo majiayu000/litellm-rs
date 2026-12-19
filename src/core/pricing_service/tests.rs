@@ -260,26 +260,29 @@ fn reasoning_rates_follow_the_prompt_tier_in_both_calculators() {
         0.012
     );
 
-    for (prompt, expected) in [(256_000, 0.004), (256_001, 0.012)] {
-        let mut usage = PricingUsage::new(prompt, 1_000);
-        usage.reasoning_tokens = Some(1_000);
-        let cost = service
-            .calculate_loaded_usage_cost_for_provider("dashscope", model, &usage)
-            .unwrap();
-        assert!(
-            (cost.reasoning_cost - expected).abs() < 1e-12,
-            "{prompt}: {cost:?}"
-        );
+    for (prompt, input, normal_rate, reasoning_rate) in [
+        (256_000, 0.1024, 1.2e-6, 4e-6),
+        (256_001, 0.3072012, 3.6e-6, 12e-6),
+    ] {
+        for reasoning in [None, Some(0), Some(400), Some(1_000)] {
+            let mut usage = PricingUsage::new(prompt, 1_000);
+            usage.reasoning_tokens = reasoning;
+            let cost = service
+                .calculate_loaded_usage_cost_for_provider("dashscope", model, &usage)
+                .unwrap();
+            let count = reasoning.unwrap_or(0);
+            let output = f64::from(1_000 - count) * normal_rate;
+            let thinking = f64::from(count) * reasoning_rate;
+            let expected = input + output + thinking;
+            assert!((cost.output_cost - output).abs() < 1e-12, "{cost:?}");
+            assert!((cost.reasoning_cost - thinking).abs() < 1e-12, "{cost:?}");
+            assert!((cost.total_cost - expected).abs() < 1e-12, "{cost:?}");
 
-        let mut tokens = DatabaseUsage::new(prompt, 1_000);
-        let base = database.calculate(model, &tokens);
-        tokens.reasoning_tokens = Some(1_000);
-        let total = database.calculate(model, &tokens);
-        assert!(
-            (total - base - expected).abs() < 1e-12,
-            "{prompt}: {total} - {base}"
-        );
-        assert!((cost.total_cost - total).abs() < 1e-12);
+            let mut tokens = DatabaseUsage::new(prompt, 1_000);
+            tokens.reasoning_tokens = reasoning;
+            let total = database.calculate(model, &tokens);
+            assert!((total - expected).abs() < 1e-12, "{prompt}: {total}");
+        }
     }
 }
 

@@ -3,7 +3,7 @@
 use super::types::{
     CostType, LiteLLMModelInfo, PricingBillingMode, PricingCostBreakdown, PricingUsage,
 };
-use crate::core::pricing::tiers::{reasoning_cost, tiered_cost_per_token};
+use crate::core::pricing::tiers::{completion_costs, tiered_cost_per_token};
 use crate::utils::error::gateway_error::{GatewayError, Result};
 use chrono::{DateTime, Utc};
 
@@ -97,7 +97,14 @@ fn calculate_usage_cost_with_rates(
         }
     };
     let input_cost = non_cached_tokens as f64 * input_rate * geo_multiplier;
-    let output_cost = usage.completion_tokens as f64 * output_rate * geo_multiplier;
+    let (output_cost, reasoning_cost) = completion_costs(
+        model_info,
+        usage.prompt_tokens,
+        usage.completion_tokens,
+        usage.reasoning_tokens,
+        output_rate,
+    );
+    let output_cost = output_cost * geo_multiplier;
     let one_hour = usage.cache_creation_1h_tokens.unwrap_or(0);
     let short_cache = cache_creation_tokens.checked_sub(one_hour).ok_or_else(|| {
         GatewayError::validation("One-hour cache tokens exceed total cache creation tokens")
@@ -158,7 +165,6 @@ fn calculate_usage_cost_with_rates(
         super::image_pricing::image_token_unit_price(model_info, usage).unwrap_or(0.0);
     let image_cost = usage.image_tokens.unwrap_or(0) as f64 * image_cost_per_token
         + super::image_pricing::output_image_cost(model, model_info, usage)?;
-    let reasoning_cost = reasoning_cost(model_info, usage.prompt_tokens, usage.reasoning_tokens);
     let total_cost = input_cost
         + output_cost
         + cache_cost
