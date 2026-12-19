@@ -95,7 +95,7 @@ def config(base, packaged, target, gateway, integrations=False):
     for provider,models,version in [('openai',['gpt-4o-mini','gpt-realtime-mini'],'/v1'),('anthropic',['claude-haiku-4-5-20251001'],''),('gemini',['gemini-3.5-flash'],'')]:
         c['providers'].append({'name':provider,'provider_type':provider,'api_key':('sk-ant-' if provider=='anthropic' else 'sk-' if provider=='openai' else 'AIza')+'ReleaseSmokeOnlyNoVendorCalls1234567890','base_url':base+version,'models':models,'enabled':True,'timeout':10,'max_retries':0,'endpoint_access':'private_network'})
     c['auth'].update({'enable_jwt':True,'enable_api_key':False,'allow_anonymous':False,'jwt_secret':'ReleaseSmokeOnly_2026_NoProductionSecret!123'})
-    c['storage']['database'].update({'enabled':True,'url':'sqlite://'+str(target/'smoke.sqlite')+'?mode=rwc','auto_migrate':True})
+    c['storage']['database'].update({'enabled':True,'url':'sqlite://'+(target/'smoke.sqlite').as_posix()+'?mode=rwc','auto_migrate':True})
     c['pricing']['unpriced_model_policy']='reject'; c['pricing'].pop('unpriced_fallback_cost_per_1k_tokens',None)
     c['guardrails']={'enabled':False}
     if integrations:
