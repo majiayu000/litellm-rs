@@ -15,7 +15,7 @@ pub(crate) fn completion_costs(
         return (f64::from(completion_tokens) * output_rate, 0.0);
     }
     // DashScope and its brand aliases include reasoning in completion_tokens.
-    let (ordinary, fallback) = match pricing.litellm_provider.as_str() {
+    let (ordinary, fallback) = match super::normalize_pricing_provider(&pricing.litellm_provider).as_str() {
         "dashscope" | "qwencloud" | "qwen_ai_platform" => {
             (completion_tokens.saturating_sub(reasoning), output_rate)
         }
@@ -83,8 +83,10 @@ mod tests {
     fn completion_breakdown_follows_provider_contract() {
         for (provider, rate, expected) in [
             ("dashscope", None, (12.0, 8.0)),
+            ("DashScope", Some(3.0), (12.0, 12.0)),
             ("qwencloud", Some(3.0), (12.0, 12.0)),
             ("qwen_ai_platform", Some(0.0), (12.0, 0.0)),
+            ("Qwen-AI-Platform", Some(3.0), (12.0, 12.0)),
             ("other", Some(3.0), (20.0, 12.0)),
         ] {
             let pricing = serde_json::from_value(serde_json::json!({
