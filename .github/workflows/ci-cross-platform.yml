@@ -52,6 +52,7 @@ jobs:
         run: brew install postgresql openssl pkg-config
 
       - name: Build
+        shell: bash
         run: cargo build --release --target ${{ matrix.target }} --locked --features "$FEATURES"
 
       - name: Upload artifacts
