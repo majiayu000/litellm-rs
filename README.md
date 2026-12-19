@@ -46,7 +46,7 @@ Run the released container with the bundled development config:
 
 ```bash
 docker run --rm --no-healthcheck -p 127.0.0.1:8080:8080 \
-  ghcr.io/majiayu000/litellm-rs:0.10.1 \
+  ghcr.io/majiayu000/litellm-rs:0.11.0 \
   gateway --config config/gateway.dev.yaml.example --host 0.0.0.0
 ```
 
@@ -65,8 +65,8 @@ requests need a provider the container can reach.
 
 Prebuilt `gateway` binaries for Linux x86_64 (glibc and musl), macOS
 aarch64/x86_64 and Windows x86_64 are attached to the
-[v0.10.1 release](https://github.com/majiayu000/litellm-rs/releases/tag/v0.10.1)
-as `rust-litellm-gateway-v0.10.1-<platform>.tar.gz` (`.zip` on Windows) with
+[v0.11.0 release](https://github.com/majiayu000/litellm-rs/releases/tag/v0.11.0)
+as `rust-litellm-gateway-v0.11.0-<platform>.tar.gz` (`.zip` on Windows) with
 `.sha256` checksums.
 
 On macOS, Homebrew installs the release binary from the
@@ -76,7 +76,7 @@ On macOS, Homebrew installs the release binary from the
 ```bash
 brew install majiayu000/tap/rust-litellm-gateway
 mkdir -p config
-curl -fsSL https://raw.githubusercontent.com/majiayu000/litellm-rs/v0.10.1/config/gateway.dev.yaml.example -o config/gateway.yaml
+curl -fsSL https://raw.githubusercontent.com/majiayu000/litellm-rs/v0.11.0/config/gateway.dev.yaml.example -o config/gateway.yaml
 gateway
 ```
 
@@ -95,10 +95,10 @@ cargo run --bin gateway --features sqlite
 Or install the gateway binary:
 
 ```bash
-cargo install litellm-rs --version 0.10.1 --locked --bin gateway --no-default-features \
+cargo install litellm-rs --version 0.11.0 --locked --bin gateway --no-default-features \
   --features postgres,sqlite,redis,s3,metrics,tracing,websockets,providers-extra,providers-extended,mcp-validation,a2a
 mkdir -p config
-curl -fsSL https://raw.githubusercontent.com/majiayu000/litellm-rs/v0.10.1/config/gateway.dev.yaml.example -o config/gateway.yaml
+curl -fsSL https://raw.githubusercontent.com/majiayu000/litellm-rs/v0.11.0/config/gateway.dev.yaml.example -o config/gateway.yaml
 gateway
 ```
 
@@ -109,7 +109,7 @@ provider keys and auth enabled. The explicit `sqlite` feature enables the storag
 The registry install selects the same feature profile as release archives and
 containers, including MCP, A2A and Realtime. Binary and example config versions
 must match. See the [0.9 compatibility and rollout notes](docs/gateway/reliability-release-20261007.md)
-and [versioned release assets](https://github.com/majiayu000/litellm-rs/releases/tag/v0.10.1).
+and [versioned release assets](https://github.com/majiayu000/litellm-rs/releases/tag/v0.11.0).
 
 The gateway serves its stable inference contract at `GET /openapi.json`; the
 versioned source is
@@ -136,9 +136,9 @@ For a first HTTP request or setup failure, use the [gateway setup and compatibil
 
 ## Container distribution status
 
-Install version 0.10.1 from the [versioned crate](https://crates.io/crates/litellm-rs/0.10.1),
-[GitHub Release archives](https://github.com/majiayu000/litellm-rs/releases/tag/v0.10.1)
-and `ghcr.io/majiayu000/litellm-rs:0.10.1` (Linux amd64/arm64). These distributions
+Install version 0.11.0 from the [versioned crate](https://crates.io/crates/litellm-rs/0.11.0),
+[GitHub Release archives](https://github.com/majiayu000/litellm-rs/releases/tag/v0.11.0)
+and `ghcr.io/majiayu000/litellm-rs:0.11.0` (Linux amd64/arm64). These distributions
 use the shipped gateway feature profile documented below. Prefer a versioned image tag
 or immutable digest; `latest` is mutable. Docker Hub publication is optional.
 The [0.8 verification record](docs/gateway/release-0.8.0-verification.md) is
@@ -148,7 +148,7 @@ historical evidence for 0.8 artifacts, not verification of later releases.
 
 ```toml
 [dependencies]
-litellm-rs = { version = "0.10", default-features = false, features = ["lite"] }
+litellm-rs = { version = "0.11", default-features = false, features = ["lite"] }
 ```
 
 No `make` step is required for crate consumers.
@@ -355,15 +355,15 @@ storage feature such as `sqlite` or `postgres`.
 ```toml
 # Library with metrics and tracing
 [dependencies]
-litellm-rs = { version = "0.10", default-features = false, features = ["lite"] }
+litellm-rs = { version = "0.11", default-features = false, features = ["lite"] }
 
 # Library without optional observability
 [dependencies]
-litellm-rs = { version = "0.10", default-features = false }
+litellm-rs = { version = "0.11", default-features = false }
 
 # Gateway with SQLite (also enables Redis support)
 [dependencies]
-litellm-rs = { version = "0.10", features = ["sqlite"] }
+litellm-rs = { version = "0.11", features = ["sqlite"] }
 ```
 
 Use the crate root or `litellm_rs::prelude` for completion and embedding APIs.
