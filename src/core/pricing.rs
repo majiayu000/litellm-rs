@@ -320,9 +320,14 @@ impl PricingDatabase {
         );
 
         cost += usage.prompt_tokens as f64 * input_cost_per_token;
-        cost += usage.completion_tokens as f64 * output_cost_per_token;
-
-        cost += tiers::reasoning_cost(pricing, usage.prompt_tokens, usage.reasoning_tokens);
+        let (output, reasoning) = tiers::completion_costs(
+            pricing,
+            usage.prompt_tokens,
+            usage.completion_tokens,
+            usage.reasoning_tokens,
+            output_cost_per_token,
+        );
+        cost += output + reasoning;
 
         cost
     }
