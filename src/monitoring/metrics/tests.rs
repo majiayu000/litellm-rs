@@ -6,6 +6,22 @@ use super::helpers::{calculate_average, calculate_percentile};
 use crate::config::models::monitoring::MonitoringConfig;
 use std::collections::VecDeque;
 
+#[tokio::test]
+async fn cache_rates_reflect_observed_requests() {
+    let collector = MetricsCollector::new(&MonitoringConfig::default())
+        .await
+        .unwrap();
+    let rates = || async {
+        let metrics = collector.get_performance_metrics().await.unwrap();
+        (metrics.cache_hit_rate, metrics.cache_miss_rate)
+    };
+    assert_eq!(rates().await, (0.0, 0.0));
+    collector.record_cache_miss().await.unwrap();
+    assert_eq!(rates().await, (0.0, 100.0));
+    collector.record_cache_hit().await.unwrap();
+    assert_eq!(rates().await, (50.0, 50.0));
+}
+
 #[test]
 fn test_calculate_percentile() {
     let values = vec![1.0, 2.0, 3.0, 4.0, 5.0];
