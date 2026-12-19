@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-19
+
 ### Added
 
+- API-key budget reservations now persist in SQL across gateway processes
+  and restarts. Spent and reserved amounts share the same lifetime cap.
 - Per-provider `endpoint_allow_cidrs` (env `LITELLM_PROVIDER_<NAME>_ENDPOINT_ALLOW_CIDRS`)
   re-allows explicit address ranges such as fake-IP DNS `198.18.0.0/15` or CGNAT
   `100.64.0.0/10` for `openai`, `openai_compatible` and catalog OpenAI-compatible
@@ -22,6 +26,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   re-admits link-local `169.254.0.0/16` or `fe80::/10`. Under
   `endpoint_access: private_network`, `fd00:ec2::23` and `fd00:c1::a9fe:a9fe` are
   now rejected (#1503).
+
+### Fixed
+
+- Refund reservations on pre-dispatch failures and keep budget rejections
+  out of provider circuit breakers.
+- Apply the prompt-length tier to reasoning charges in both pricing paths.
+  This corrects underbilling for long Qwen Plus prompts. The catalog retains
+  18 additional rates across 15 model entries (#1523, #1526).
+- Preserve payload whitespace after the optional SSE separator space (#1522).
+- Send Google tool schemas through `parametersJsonSchema` (#1510), retain usage
+  when a provider returns a nonnumeric cost and report the settled provider
+  charge in callbacks.
 
 ## [0.10.1] - 2026-11-07
 
@@ -1047,7 +1063,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Vector DB**: Qdrant integration for embeddings
 - **Deployment**: Docker, Kubernetes, and systemd configurations
 
-[Unreleased]: https://github.com/majiayu000/litellm-rs/compare/v0.10.1...HEAD
+[Unreleased]: https://github.com/majiayu000/litellm-rs/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/majiayu000/litellm-rs/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/majiayu000/litellm-rs/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/majiayu000/litellm-rs/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/majiayu000/litellm-rs/compare/v0.8.2...v0.9.0
