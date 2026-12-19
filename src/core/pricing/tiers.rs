@@ -55,8 +55,25 @@ pub(crate) fn tiered_cost_per_token(
 pub(crate) fn extract_tier_threshold(key: &str) -> Option<u32> {
     let threshold = key.rsplit_once("_above_")?.1.strip_suffix("_tokens")?;
     if let Some(number) = threshold.strip_suffix('k') {
-        number.parse::<u32>().ok().map(|value| value * 1000)
+        number.parse::<u32>().ok()?.checked_mul(1000)
     } else {
         threshold.parse::<u32>().ok()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::extract_tier_threshold;
+
+    #[test]
+    fn oversized_k_threshold_does_not_wrap_to_a_lower_tier() {
+        assert_eq!(
+            extract_tier_threshold("input_cost_per_token_above_4294967k_tokens"),
+            Some(4_294_967_000)
+        );
+        assert_eq!(
+            extract_tier_threshold("input_cost_per_token_above_4294968k_tokens"),
+            None
+        );
     }
 }
