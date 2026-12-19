@@ -50,7 +50,9 @@ impl SSEEvent {
 
         if let Some(colon_pos) = line.find(':') {
             let field = &line[..colon_pos];
-            let value = line[colon_pos + 1..].trim_start();
+            // SSE removes one optional U+0020 after the colon, not payload whitespace.
+            let raw = &line[colon_pos + 1..];
+            let value = raw.strip_prefix(' ').unwrap_or(raw);
 
             match field {
                 "data" => Some(SSEEvent {
@@ -464,6 +466,38 @@ pub fn create_provider_sse_stream(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn field_values_strip_one_ascii_space_only() {
+        for (line, expected) in [
+            ("data:weather", "weather"),
+            ("data: weather", "weather"),
+            ("data:  weather", " weather"),
+            ("data:\tweather", "\tweather"),
+            ("data: \t天气", "\t天气"),
+            ("data:\u{3000}天气", "\u{3000}天气"),
+            ("data:  ", " "),
+        ] {
+            assert_eq!(
+                SSEEvent::from_line(line).unwrap().data,
+                expected,
+                "{line:?}"
+            );
+        }
+        assert_eq!(
+            SSEEvent::from_line("id:  7").unwrap().id.as_deref(),
+            Some(" 7")
+        );
+        assert_eq!(
+            SSEEvent::from_line("event:\tanswer")
+                .unwrap()
+                .event_type
+                .as_deref(),
+            Some("\tanswer")
+        );
+        assert!(SSEEvent::from_line("retry:  5").is_none());
+        assert_eq!(SSEEvent::from_line("retry: 5").unwrap().retry, Some(5));
+    }
 
     #[test]
     fn test_sse_event_parsing() {
