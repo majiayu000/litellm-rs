@@ -169,14 +169,16 @@ impl MetricsCollector {
         let metrics = &storage.performance;
 
         // Calculate cache hit/miss rates
-        let total_cache_requests = metrics.cache_hits + metrics.cache_misses;
+        let hits = u128::from(metrics.cache_hits);
+        let misses = u128::from(metrics.cache_misses);
+        let total_cache_requests = hits + misses;
         let (cache_hit_rate, cache_miss_rate) = if total_cache_requests == 0 {
             (0.0, 0.0)
         } else {
             let total = total_cache_requests as f64;
             (
-                (metrics.cache_hits as f64 / total) * 100.0,
-                (metrics.cache_misses as f64 / total) * 100.0,
+                (hits * 100) as f64 / total,
+                (misses * 100) as f64 / total,
             )
         };
 
