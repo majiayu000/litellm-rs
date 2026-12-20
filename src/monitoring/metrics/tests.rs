@@ -20,6 +20,13 @@ async fn cache_rates_reflect_observed_requests() {
     assert_eq!(rates().await, (0.0, 100.0));
     collector.record_cache_hit().await.unwrap();
     assert_eq!(rates().await, (50.0, 50.0));
+
+    {
+        let mut storage = collector.storage.write();
+        storage.performance.cache_hits = u64::MAX;
+        storage.performance.cache_misses = u64::MAX;
+    }
+    assert_eq!(rates().await, (50.0, 50.0));
 }
 
 #[test]
