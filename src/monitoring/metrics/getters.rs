@@ -169,13 +169,15 @@ impl MetricsCollector {
         let metrics = &storage.performance;
 
         // Calculate cache hit/miss rates
-        let total_cache_requests = metrics.cache_hits + metrics.cache_misses;
-        let cache_hit_rate = if total_cache_requests > 0 {
-            (metrics.cache_hits as f64 / total_cache_requests as f64) * 100.0
+        let hits = u128::from(metrics.cache_hits);
+        let misses = u128::from(metrics.cache_misses);
+        let total_cache_requests = hits + misses;
+        let (cache_hit_rate, cache_miss_rate) = if total_cache_requests == 0 {
+            (0.0, 0.0)
         } else {
-            0.0
+            let total = total_cache_requests as f64;
+            ((hits * 100) as f64 / total, (misses * 100) as f64 / total)
         };
-        let cache_miss_rate = 100.0 - cache_hit_rate;
 
         // Calculate average DB query time
         let avg_db_query_time = calculate_average(&metrics.db_query_times);
