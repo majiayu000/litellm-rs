@@ -176,10 +176,7 @@ impl MetricsCollector {
             (0.0, 0.0)
         } else {
             let total = total_cache_requests as f64;
-            (
-                (hits * 100) as f64 / total,
-                (misses * 100) as f64 / total,
-            )
+            ((hits * 100) as f64 / total, (misses * 100) as f64 / total)
         };
 
         // Calculate average DB query time
