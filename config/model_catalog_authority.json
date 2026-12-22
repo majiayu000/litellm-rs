@@ -2,10 +2,10 @@
   "_metadata": {
     "schema_version": 1,
     "revision": "2026-10-04-remaining-static-catalog",
-    "decision_source_sha256": "631afe5f70488d33be40d9322eb34872128aed5f0abac698199ab63c04d98151",
-    "pricing_universe_sha256": "068ba90715bf847c621b0ff7cacbc9ee03998c8b95ada7814cc2ad0563e8bebd",
-    "classification_sha256": "f5a553400e9ad3f8cbc29d9728bdedfccaabc1c5be0689704fa9765a52445042",
-    "total_entry_count": 8035,
+    "decision_source_sha256": "d84fee6e1afe6dcb717905bb321bdc737ee3e6a941e691eb53078f7e32a48f5c",
+    "pricing_universe_sha256": "df7f12290b26bf78d033c41648278d96eb2547d480a6cd97910dab0b0c4e21ea",
+    "classification_sha256": "592173c3bff0735dd68ee331a870f93021d8c748193f5d7182d4ef5aa39b821a",
+    "total_entry_count": 8109,
     "enforced_providers": [
       "azure",
       "azure_ai",
@@ -57,6 +57,11 @@
         "pricing_only": 0,
         "unreviewed": 28
       },
+      "anthropic_google_cloud": {
+        "callable": 0,
+        "pricing_only": 0,
+        "unreviewed": 17
+      },
       "anyscale": {
         "callable": 0,
         "pricing_only": 0,
@@ -80,7 +85,7 @@
       "azure": {
         "callable": 4,
         "pricing_only": 288,
-        "unreviewed": 54
+        "unreviewed": 55
       },
       "azure_ai": {
         "callable": 23,
@@ -165,7 +170,7 @@
       "cohere": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 34
+        "unreviewed": 35
       },
       "cohere_chat": {
         "callable": 0,
@@ -180,7 +185,7 @@
       "crusoe": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 7
+        "unreviewed": 17
       },
       "darkbloom": {
         "callable": 0,
@@ -195,7 +200,7 @@
       "databricks": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 102
+        "unreviewed": 104
       },
       "dataforseo": {
         "callable": 0,
@@ -245,7 +250,7 @@
       "fal_ai": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 1102
+        "unreviewed": 1113
       },
       "featherless_ai": {
         "callable": 0,
@@ -260,7 +265,7 @@
       "fireworks_ai": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 390
+        "unreviewed": 394
       },
       "fireworks_ai-embedding-models": {
         "callable": 0,
@@ -275,7 +280,7 @@
       "gemini": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 96
+        "unreviewed": 100
       },
       "gigachat": {
         "callable": 0,
@@ -285,7 +290,7 @@
       "github_copilot": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 60
+        "unreviewed": 61
       },
       "gmi": {
         "callable": 0,
@@ -395,7 +400,7 @@
       "meta": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 11
+        "unreviewed": 13
       },
       "meta_llama": {
         "callable": 0,
@@ -415,7 +420,7 @@
       "mistral": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 111
+        "unreviewed": 115
       },
       "moonshot": {
         "callable": 0,
@@ -450,7 +455,7 @@
       "novita": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 135
+        "unreviewed": 140
       },
       "nscale": {
         "callable": 0,
@@ -475,7 +480,7 @@
       "openai": {
         "callable": 111,
         "pricing_only": 87,
-        "unreviewed": 40
+        "unreviewed": 41
       },
       "opencode_go": {
         "callable": 0,
@@ -565,7 +570,7 @@
       "runwayml": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 45
+        "unreviewed": 50
       },
       "sagemaker": {
         "callable": 0,
@@ -680,7 +685,7 @@
       "together_ai": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 127
+        "unreviewed": 128
       },
       "transcribe": {
         "callable": 0,
@@ -690,7 +695,7 @@
       "typesafe": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 4
+        "unreviewed": 5
       },
       "v0": {
         "callable": 0,
@@ -700,12 +705,12 @@
       "vercel_ai_gateway": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 103
+        "unreviewed": 104
       },
       "vertex_ai": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 82
+        "unreviewed": 83
       },
       "vertex_ai-ai21_models": {
         "callable": 0,
@@ -800,7 +805,7 @@
       "wandb": {
         "callable": 0,
         "pricing_only": 0,
-        "unreviewed": 34
+        "unreviewed": 36
       },
       "watsonx": {
         "callable": 0,
@@ -2082,6 +2087,142 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "refresh-upstream"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-fable-5",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-fable-5-1",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-fable-5-2",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-haiku-4-5-20251001",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-haiku-5-5",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-mythos-5",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-mythos-5-1",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-mythos-5-2",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-opus-4-5-20251101",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-opus-4-6",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-opus-4-7",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-opus-4-8",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-opus-5",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-opus-5-5",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-sonnet-4-6",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-sonnet-5",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "anthropic_google_cloud",
+      "pricing_key": "anthropic_google_cloud/claude-sonnet-5-5",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -4173,6 +4314,14 @@
         "refresh-upstream"
       ],
       "reason": "Pricing metadata only; not an independently verified callable identity for this provider."
+    },
+    {
+      "provider": "azure",
+      "pricing_key": "azure/gpt-live-1.1",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
     },
     {
       "provider": "azure",
@@ -20235,6 +20384,14 @@
     },
     {
       "provider": "cohere",
+      "pricing_key": "cohere/parse-v5.1",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "cohere",
       "pricing_key": "command-a-03-2025",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -20531,6 +20688,14 @@
     },
     {
       "provider": "crusoe",
+      "pricing_key": "crusoe/Qwen/Qwen3.8-27B",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "crusoe",
       "pricing_key": "crusoe/deepseek-ai/DeepSeek-R1-0528",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -20547,10 +20712,34 @@
     },
     {
       "provider": "crusoe",
+      "pricing_key": "crusoe/deepseek-ai/DeepSeek-V4.1-Flash",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "crusoe",
+      "pricing_key": "crusoe/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "crusoe",
       "pricing_key": "crusoe/google/gemma-3-12b-it",
       "decision": "unreviewed",
       "evidence_sources": [
         "evidence-001"
+      ]
+    },
+    {
+      "provider": "crusoe",
+      "pricing_key": "crusoe/google/gemma-4-31b-it",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -20571,10 +20760,58 @@
     },
     {
       "provider": "crusoe",
+      "pricing_key": "crusoe/nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "crusoe",
+      "pricing_key": "crusoe/nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "crusoe",
+      "pricing_key": "crusoe/nvidia/Nemotron-3.5-Lightning-30B-A3B",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "crusoe",
       "pricing_key": "crusoe/openai/gpt-oss-120b",
       "decision": "unreviewed",
       "evidence_sources": [
         "evidence-001"
+      ]
+    },
+    {
+      "provider": "crusoe",
+      "pricing_key": "crusoe/zai-org/GLM-5.3",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "crusoe",
+      "pricing_key": "crusoe/zai-org/GLM-5.3-Flash",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "crusoe",
+      "pricing_key": "crusoe/zai-org/GLM-5.4",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -21475,6 +21712,14 @@
     },
     {
       "provider": "databricks",
+      "pricing_key": "databricks/databricks-deepseek-v4-1-flash-1214-fast",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "databricks",
       "pricing_key": "databricks/databricks-deepseek-v4-flash-0731",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -22087,6 +22332,14 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "upstream-pricing-baddc67041e0888b8bcdc32d43e86c946c867c76"
+      ]
+    },
+    {
+      "provider": "databricks",
+      "pricing_key": "databricks/system.ai.typesafeai-jev-1-16-0",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -25698,6 +25951,22 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "upstream-pricing-0053db7d0d6d8f9c4bf609997509675a3f2ed598"
+      ]
+    },
+    {
+      "provider": "fal_ai",
+      "pricing_key": "fal_ai/bytedance/seedance-2.6/image-to-video",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "fal_ai",
+      "pricing_key": "fal_ai/bytedance/seedance-2.6/text-to-video",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -32438,6 +32707,22 @@
     },
     {
       "provider": "fal_ai",
+      "pricing_key": "fal_ai/meta/muse-image-2",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "fal_ai",
+      "pricing_key": "fal_ai/meta/muse-image-2/edit",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "fal_ai",
       "pricing_key": "fal_ai/meta/muse-image/edit",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -32450,6 +32735,30 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "upstream-pricing-0053db7d0d6d8f9c4bf609997509675a3f2ed598"
+      ]
+    },
+    {
+      "provider": "fal_ai",
+      "pricing_key": "fal_ai/meta/muse-video-2/image-to-video",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "fal_ai",
+      "pricing_key": "fal_ai/meta/muse-video-2/reference-to-video",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "fal_ai",
+      "pricing_key": "fal_ai/meta/muse-video-2/text-to-video",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -32798,6 +33107,14 @@
     },
     {
       "provider": "fal_ai",
+      "pricing_key": "fal_ai/pixelcut/expand",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "fal_ai",
       "pricing_key": "fal_ai/pixelcut/looping-video",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -33098,6 +33415,30 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "upstream-pricing-0053db7d0d6d8f9c4bf609997509675a3f2ed598"
+      ]
+    },
+    {
+      "provider": "fal_ai",
+      "pricing_key": "fal_ai/tripo3d/h3.5/image-to-3d",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "fal_ai",
+      "pricing_key": "fal_ai/tripo3d/h3.5/multiview-to-3d",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "fal_ai",
+      "pricing_key": "fal_ai/tripo3d/h3.5/text-to-3d",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -34870,6 +35211,14 @@
     },
     {
       "provider": "fireworks_ai",
+      "pricing_key": "fireworks_ai/accounts/fireworks/models/minimax-m4",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "fireworks_ai",
       "pricing_key": "fireworks_ai/accounts/fireworks/models/ministral-3-14b-instruct-2512",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -36038,6 +36387,22 @@
     },
     {
       "provider": "fireworks_ai",
+      "pricing_key": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "fireworks_ai",
+      "pricing_key": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex-spot",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "fireworks_ai",
       "pricing_key": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-spot",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -36162,6 +36527,14 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "upstream-pricing-0053db7d0d6d8f9c4bf609997509675a3f2ed598"
+      ]
+    },
+    {
+      "provider": "fireworks_ai",
+      "pricing_key": "fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-ultrafast",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -37206,6 +37579,14 @@
     },
     {
       "provider": "gemini",
+      "pricing_key": "gemini/gemini-4-helium-eap",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "gemini",
       "pricing_key": "gemini/gemini-4-hydrogen",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -37326,10 +37707,34 @@
     },
     {
       "provider": "gemini",
+      "pricing_key": "gemini/gemini-helium",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pricing_key": "gemini/gemini-live-1",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "gemini",
       "pricing_key": "gemini/gemini-live-2.5-flash-preview-native-audio-09-2025",
       "decision": "unreviewed",
       "evidence_sources": [
         "evidence-001"
+      ]
+    },
+    {
+      "provider": "gemini",
+      "pricing_key": "gemini/gemini-live-duplex-1",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -37754,6 +38159,14 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "upstream-pricing-0053db7d0d6d8f9c4bf609997509675a3f2ed598"
+      ]
+    },
+    {
+      "provider": "github_copilot",
+      "pricing_key": "github_copilot/gemini-helium",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -41398,6 +41811,22 @@
     },
     {
       "provider": "meta",
+      "pricing_key": "meta/muse-image-2.0",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "meta",
+      "pricing_key": "meta/muse-realtime-voice-1.0",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "meta",
       "pricing_key": "meta/muse-spark-1.1",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -42114,6 +42543,38 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "evidence-001"
+      ]
+    },
+    {
+      "provider": "mistral",
+      "pricing_key": "mistral/mistral-5-0-flash",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "mistral",
+      "pricing_key": "mistral/mistral-5-0-nano",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "mistral",
+      "pricing_key": "mistral/mistral-5-flash",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "mistral",
+      "pricing_key": "mistral/mistral-5-nano",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -43758,6 +44219,22 @@
     },
     {
       "provider": "novita",
+      "pricing_key": "novita/deepseek/deepseek-v4.1-flash",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "novita",
+      "pricing_key": "novita/deepseek/deepseek-v4.1-flash-1214",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "novita",
       "pricing_key": "novita/deepseek/deepseek_v3",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -44042,6 +44519,14 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "evidence-001"
+      ]
+    },
+    {
+      "provider": "novita",
+      "pricing_key": "novita/moonshotai/kimi-k3.1-pro",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -44366,6 +44851,14 @@
     },
     {
       "provider": "novita",
+      "pricing_key": "novita/qwen/qwen4-max",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "novita",
       "pricing_key": "novita/sao10k/l3-70b-euryale-v2.1",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -44554,6 +45047,14 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "evidence-001"
+      ]
+    },
+    {
+      "provider": "novita",
+      "pricing_key": "novita/zai-org/glm-5.4",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -47831,6 +48332,14 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "upstream-pricing-0053db7d0d6d8f9c4bf609997509675a3f2ed598"
+      ]
+    },
+    {
+      "provider": "openai",
+      "pricing_key": "gpt-live-1.2",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -58696,6 +59205,22 @@
     },
     {
       "provider": "runwayml",
+      "pricing_key": "runwayml/fish_drama_3",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "runwayml",
+      "pricing_key": "runwayml/fish_s2_1_pro",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "runwayml",
       "pricing_key": "runwayml/gemini_2.5_flash",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -58904,10 +59429,26 @@
     },
     {
       "provider": "runwayml",
+      "pricing_key": "runwayml/krea_image_3",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "runwayml",
       "pricing_key": "runwayml/muse_image",
       "decision": "unreviewed",
       "evidence_sources": [
         "upstream-pricing-0053db7d0d6d8f9c4bf609997509675a3f2ed598"
+      ]
+    },
+    {
+      "provider": "runwayml",
+      "pricing_key": "runwayml/muse_image_2",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -58940,6 +59481,14 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "upstream-pricing-0053db7d0d6d8f9c4bf609997509675a3f2ed598"
+      ]
+    },
+    {
+      "provider": "runwayml",
+      "pricing_key": "runwayml/seedance2_6",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -61464,6 +62013,14 @@
     },
     {
       "provider": "together_ai",
+      "pricing_key": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214-fast",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "together_ai",
       "pricing_key": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214-spot",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -61972,6 +62529,14 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "upstream-pricing-baddc67041e0888b8bcdc32d43e86c946c867c76"
+      ]
+    },
+    {
+      "provider": "typesafe",
+      "pricing_key": "typesafe/jev-1.16.0",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -62744,6 +63309,14 @@
     },
     {
       "provider": "vercel_ai_gateway",
+      "pricing_key": "vercel_ai_gateway/typesafe-ai/jev-1.16.0",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "vercel_ai_gateway",
       "pricing_key": "vercel_ai_gateway/vercel/v0-1.0-md",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -63228,6 +63801,14 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "evidence-001"
+      ]
+    },
+    {
+      "provider": "vertex_ai",
+      "pricing_key": "vertex_ai/gemini-helium",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
@@ -65432,6 +66013,14 @@
     },
     {
       "provider": "wandb",
+      "pricing_key": "wandb/Qwen/Qwen4-35B-A3B",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
+      ]
+    },
+    {
+      "provider": "wandb",
       "pricing_key": "wandb/deepseek-ai/DeepSeek-V3.1",
       "decision": "unreviewed",
       "evidence_sources": [
@@ -65484,6 +66073,14 @@
       "decision": "unreviewed",
       "evidence_sources": [
         "upstream-pricing-0053db7d0d6d8f9c4bf609997509675a3f2ed598"
+      ]
+    },
+    {
+      "provider": "wandb",
+      "pricing_key": "wandb/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "decision": "unreviewed",
+      "evidence_sources": [
+        "upstream-pricing-3e199ec86145a86df104986c549399fd1409ee04"
       ]
     },
     {
