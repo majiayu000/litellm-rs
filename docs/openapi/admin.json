@@ -1433,7 +1433,7 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "JWT or gateway API key",
-        "description": "Authorization: Bearer <jwt>, ApiKey <gw-...>, or a raw gw- prefixed key. Admin-tagged /admin/* JSON APIs additionally require an authenticated user with the Admin role (SuperAdmin satisfies has_role). API keys without that user context receive HTTP 403 with the AdminError envelope."
+        "description": "Authorization: Bearer <jwt or gw-...>, ApiKey <gw-...>, or a raw gw- prefixed key. Admin-tagged /admin/* JSON APIs additionally require an authenticated user with the Admin role (SuperAdmin satisfies has_role). API keys without that user context receive HTTP 403 with the AdminError envelope."
       }
     },
     "parameters": {

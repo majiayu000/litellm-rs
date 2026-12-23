@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Accept a gateway API key sent as `Authorization: Bearer gw-...`, which is how
+  OpenAI-compatible clients and the Codex guide send it. These requests used to
+  be parsed as JWTs and rejected with 401. Other Bearer values are still JWTs.
+
 ## [0.11.1] - 2026-12-19
 
 ### Fixed

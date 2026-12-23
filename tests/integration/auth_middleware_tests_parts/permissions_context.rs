@@ -74,6 +74,67 @@ async fn test_auth_middleware_allows_legacy_use_api_permission_on_ai_route() {
 }
 
 #[tokio::test]
+async fn test_auth_middleware_accepts_gateway_key_as_bearer_token() {
+    // OpenAI SDKs, Codex and curl examples send the gateway key this way.
+    for enable_jwt in [true, false] {
+        let state = build_test_state(enable_jwt, true).await;
+        let principal = seed_valid_principal(&state).await;
+        let hit_counter = Arc::new(AtomicUsize::new(0));
+        let app = test::init_service(
+            App::new()
+                .app_data(web::Data::new(state))
+                .app_data(web::Data::new(hit_counter.clone()))
+                .wrap(AuthMiddleware)
+                .route("/v1/chat/completions", web::post().to(auth_probe)),
+        )
+        .await;
+
+        let response = test::call_service(
+            &app,
+            test::TestRequest::post()
+                .uri("/v1/chat/completions")
+                .insert_header(("Authorization", format!("Bearer {}", principal.raw_api_key)))
+                .to_request(),
+        )
+        .await;
+
+        assert_eq!(response.status(), StatusCode::OK, "enable_jwt={enable_jwt}");
+        assert_eq!(hit_counter.load(Ordering::SeqCst), 1);
+        let payload: AuthProbePayload = test::read_body_json(response).await;
+        assert_eq!(
+            payload.api_key_id.as_deref(),
+            Some(principal.api_key_id.as_str())
+        );
+    }
+}
+
+#[tokio::test]
+async fn test_auth_middleware_rejects_unknown_gateway_key_as_bearer_token() {
+    let state = build_test_state(true, true).await;
+    let hit_counter = Arc::new(AtomicUsize::new(0));
+    let app = test::init_service(
+        App::new()
+            .app_data(web::Data::new(state))
+            .app_data(web::Data::new(hit_counter.clone()))
+            .wrap(AuthMiddleware)
+            .route("/v1/chat/completions", web::post().to(auth_probe)),
+    )
+    .await;
+
+    let response = test::call_service(
+        &app,
+        test::TestRequest::post()
+            .uri("/v1/chat/completions")
+            .insert_header(("Authorization", "Bearer gw-unknown-key"))
+            .to_request(),
+    )
+    .await;
+
+    assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+    assert_eq!(hit_counter.load(Ordering::SeqCst), 0);
+}
+
+#[tokio::test]
 async fn test_auth_middleware_denies_ai_route_for_disallowed_api_permission() {
     let state = build_test_state(true, true).await;
     let principal =
