@@ -16,7 +16,7 @@ pub fn extract_auth_method(headers: &HeaderMap) -> AuthMethod {
 /// Extract authentication method from headers using a configured API key header.
 ///
 /// Priority:
-/// 1. `Authorization` header (`Bearer <jwt>`, `ApiKey <key>`, or raw `gw-...`)
+/// 1. `Authorization` header (`Bearer <jwt>`, `Bearer gw-...`, `ApiKey <key>`, or raw `gw-...`)
 /// 2. Configured API key header
 /// 3. `X-API-Key` (backward-compatible fallback)
 /// 4. `session=` cookie
@@ -30,6 +30,11 @@ pub fn extract_auth_method_with_api_key_header(
     {
         if let Some(stripped) = auth_str.strip_prefix("Bearer ") {
             let token = stripped.to_string();
+            // OpenAI-compatible clients send the gateway key as a Bearer token.
+            // An encoded JWT starts with a base64url JSON header, never `gw-`.
+            if token.starts_with("gw-") {
+                return AuthMethod::ApiKey(token);
+            }
             return AuthMethod::Jwt(token);
         } else if let Some(stripped) = auth_str.strip_prefix("ApiKey ") {
             let key = stripped.to_string();

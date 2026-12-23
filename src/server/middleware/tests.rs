@@ -21,6 +21,18 @@ fn test_extract_auth_method_bearer() {
 }
 
 #[test]
+fn test_extract_auth_method_bearer_gateway_key() {
+    let mut headers = HeaderMap::new();
+    headers.insert(
+        HeaderName::from_static("authorization"),
+        HeaderValue::from_static("Bearer gw-key123"),
+    );
+
+    let auth_method = extract_auth_method(&headers);
+    assert!(matches!(auth_method, AuthMethod::ApiKey(key) if key == "gw-key123"));
+}
+
+#[test]
 fn test_extract_auth_method_api_key() {
     let mut headers = HeaderMap::new();
     headers.insert(
