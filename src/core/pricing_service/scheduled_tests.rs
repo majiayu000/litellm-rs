@@ -70,7 +70,8 @@ fn every_embedded_schedule_reaches_the_effective_row() {
         let last = steps.as_array().unwrap().last().unwrap();
         for (key, price) in last.as_object().unwrap() {
             if !matches!(key.as_str(), "effective_at" | "source") {
-                assert_eq!(&effective[key], price, "{model} {key}");
+                // Compare values: a price may be spelled 2e-6 or 2e-06.
+                assert_eq!(effective[key].as_f64(), price.as_f64(), "{model} {key}");
             }
         }
     }

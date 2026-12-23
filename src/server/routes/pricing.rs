@@ -284,8 +284,8 @@ mod tests {
         assert_eq!(model_info.input_cost_per_token, Some(1.5e-6));
         assert_eq!(model_info.output_cost_per_token, Some(7.5e-6));
         assert_eq!(
-            model_info.extra["cache_read_input_token_cost"],
-            serde_json::json!(1.5e-7)
+            model_info.extra["cache_read_input_token_cost"].as_f64(),
+            Some(1.5e-7)
         );
     }
 
