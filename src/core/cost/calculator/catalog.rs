@@ -136,6 +136,11 @@ pub(super) fn litellm_to_cost_pricing_at(
     info: &crate::core::pricing::LiteLLMModelInfo,
     pricing_time: DateTime<Utc>,
 ) -> Result<ModelPricing, CostError> {
+    let info = crate::core::pricing::scheduled::scheduled_model_info_at(info, pricing_time)
+        .map_err(|message| CostError::ConfigError {
+            message: format!("Invalid scheduled pricing for model {model}: {message}"),
+        })?;
+    let info = info.as_ref();
     if info.input_cost_per_token.is_none()
         && info.output_cost_per_token.is_none()
         && !has_non_token_pricing(info)

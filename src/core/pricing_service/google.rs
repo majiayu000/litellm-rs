@@ -7,19 +7,6 @@ use chrono::{DateTime, Utc};
 use super::types::LiteLLMModelInfo;
 
 const GEMINI_FRONTIER_STANDARD_PRICING_START_UTC: i64 = 1_796_083_200;
-const GEMINI_FLASH_STANDARD_PRICING_START_UTC: i64 = 1_798_761_600;
-const PROMOTIONAL_INPUT: f64 = 7.5e-7;
-const PROMOTIONAL_OUTPUT: f64 = 3.75e-6;
-const PROMOTIONAL_CACHE_READ: f64 = 7.5e-8;
-const STANDARD_INPUT: f64 = 1.5e-6;
-const STANDARD_OUTPUT: f64 = 7.5e-6;
-const STANDARD_CACHE_READ: f64 = 1.5e-7;
-const PROMOTIONAL_PRIORITY_INPUT: f64 = 1.35e-6;
-const PROMOTIONAL_PRIORITY_OUTPUT: f64 = 6.75e-6;
-const PROMOTIONAL_PRIORITY_CACHE_READ: f64 = 1.35e-7;
-const STANDARD_PRIORITY_INPUT: f64 = 2.7e-6;
-const STANDARD_PRIORITY_OUTPUT: f64 = 13.5e-6;
-const STANDARD_PRIORITY_CACHE_READ: f64 = 2.7e-7;
 
 pub(super) fn effective_model_info_at<'a>(
     requested_provider: &str,
@@ -103,21 +90,6 @@ fn scheduled_rates(
             (4e-6, 2e-5, 2e-7),
         ));
     }
-    if matches!(
-        local_model,
-        "gemini-3.6-flash" | "gemini-3.7-flash" | "gemini-3.8-flash"
-    ) && uses_google_completion_calculator(requested_provider, catalog_provider)
-    {
-        return Some((
-            GEMINI_FLASH_STANDARD_PRICING_START_UTC,
-            (
-                PROMOTIONAL_INPUT,
-                PROMOTIONAL_OUTPUT,
-                PROMOTIONAL_CACHE_READ,
-            ),
-            (STANDARD_INPUT, STANDARD_OUTPUT, STANDARD_CACHE_READ),
-        ));
-    }
     None
 }
 
@@ -176,20 +148,8 @@ fn has_complete_rate_signature(
 fn priority_rates(input: f64) -> (f64, f64, f64) {
     if input == 2e-6 {
         (3.6e-6, 1.8e-5, 1.8e-7)
-    } else if input == 4e-6 {
-        (7.2e-6, 3.6e-5, 3.6e-7)
-    } else if input == PROMOTIONAL_INPUT {
-        (
-            PROMOTIONAL_PRIORITY_INPUT,
-            PROMOTIONAL_PRIORITY_OUTPUT,
-            PROMOTIONAL_PRIORITY_CACHE_READ,
-        )
     } else {
-        (
-            STANDARD_PRIORITY_INPUT,
-            STANDARD_PRIORITY_OUTPUT,
-            STANDARD_PRIORITY_CACHE_READ,
-        )
+        (7.2e-6, 3.6e-5, 3.6e-7)
     }
 }
 

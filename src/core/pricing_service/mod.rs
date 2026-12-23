@@ -15,6 +15,8 @@ mod types;
 mod usage_cost;
 
 #[cfg(test)]
+mod scheduled_tests;
+#[cfg(test)]
 mod tests;
 
 /// Built-in local pricing source used by gateway defaults.
@@ -28,7 +30,7 @@ pub(super) const REMOTE_LITELLM_PRICING_SOURCE: &str =
 
 // Re-export public types
 pub use service::PricingService;
-pub(crate) use types::PricingSnapshot;
+pub(crate) use service::PricingSnapshot;
 pub use types::{
     CostRange, CostResult, CostType, LiteLLMModelInfo, PricingBillingMode, PricingCostBreakdown,
     PricingCostEstimate, PricingEventType, PricingStatistics, PricingUpdateEvent, PricingUsage,

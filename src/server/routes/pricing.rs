@@ -275,7 +275,7 @@ mod tests {
     async fn model_pricing_route_resolves_the_effective_rate_at_request_time() {
         let pricing =
             PricingService::with_embedded_default().expect("embedded pricing should initialize");
-        let after_promotion = Utc.with_ymd_and_hms(2027, 1, 1, 0, 0, 0).unwrap();
+        let after_promotion = Utc.with_ymd_and_hms(2027, 1, 1, 8, 0, 0).unwrap();
 
         let snapshot = pricing.snapshot();
         let model_info = effective_model_pricing_at(&snapshot, "gemini-3.7-flash", after_promotion)
@@ -284,8 +284,8 @@ mod tests {
         assert_eq!(model_info.input_cost_per_token, Some(1.5e-6));
         assert_eq!(model_info.output_cost_per_token, Some(7.5e-6));
         assert_eq!(
-            model_info.extra["cache_read_input_token_cost"],
-            serde_json::json!(1.5e-7)
+            model_info.extra["cache_read_input_token_cost"].as_f64(),
+            Some(1.5e-7)
         );
     }
 

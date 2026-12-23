@@ -6,6 +6,7 @@ use crate::server::state::AppState;
 use crate::utils::error::gateway_error::GatewayError;
 
 use super::super::budgeted::ApiKeyBudgetPolicy;
+use chrono::{DateTime, Utc};
 use uuid::Uuid;
 
 #[cfg(test)]
@@ -17,6 +18,8 @@ pub(super) struct GeminiRouteProvider {
     pub(super) provider_name: String,
     pub(super) pricing_provider: String,
     pub(super) model: String,
+    /// Reservation and settlement share the prices in force at this instant.
+    pub(super) requested_at: DateTime<Utc>,
 }
 
 impl GeminiRouteProvider {
@@ -25,6 +28,7 @@ impl GeminiRouteProvider {
             provider_name: provider.name().to_string(),
             pricing_provider: "gemini".to_string(),
             model: requested_model.to_string(),
+            requested_at: Utc::now(),
         }
     }
 }
@@ -39,6 +43,7 @@ pub(super) fn test_gemini_route_provider(
         provider_name: provider_name.into(),
         pricing_provider: pricing_provider.into(),
         model: model.into(),
+        requested_at: Utc::now(),
     }
 }
 

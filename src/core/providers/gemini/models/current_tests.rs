@@ -166,8 +166,8 @@ fn gemini_flash_listings_switch_at_the_exact_utc_boundary() {
     use chrono::{TimeZone, Utc};
 
     let registry = get_gemini_registry();
-    let before = Utc.with_ymd_and_hms(2026, 12, 31, 23, 59, 59).unwrap();
-    let at = Utc.with_ymd_and_hms(2027, 1, 1, 0, 0, 0).unwrap();
+    let before = Utc.with_ymd_and_hms(2027, 1, 1, 7, 59, 59).unwrap();
+    let at = Utc.with_ymd_and_hms(2027, 1, 1, 8, 0, 0).unwrap();
 
     for surface in [
         GoogleGeminiApiSurface::DeveloperApi,
