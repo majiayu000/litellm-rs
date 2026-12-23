@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Accept a gateway API key sent as `Authorization: Bearer gw-...`, which is how
   OpenAI-compatible clients and the Codex guide send it. These requests used to
   be parsed as JWTs and rejected with 401. Other Bearer values are still JWTs.
+- Apply the dated price changes in the pricing catalog (`scheduled_pricing`).
+  Reservation and settlement both use the prices in force when the request
+  started, and a malformed change fails catalog loading. Gemini 3.6, 3.7 and 3.8
+  Flash now move to their standard rates when the catalog says,
+  2027-01-01T08:00:00Z, instead of at a hard-coded 00:00 UTC.
 
 ## [0.11.1] - 2026-12-19
 

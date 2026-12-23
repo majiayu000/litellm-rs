@@ -1,9 +1,9 @@
 //! Provider-aware pricing authority helpers.
 
-use super::service::PricingService;
+use super::service::{PricingService, PricingSnapshot};
 use super::types::{
     CostResult, CostType, LiteLLMModelInfo, PricingCostBreakdown, PricingCostEstimate, PricingData,
-    PricingSnapshot, PricingUsage,
+    PricingUsage,
 };
 use crate::core::types::model_id::ModelIdRef;
 use crate::utils::error::gateway_error::{GatewayError, Result};
@@ -248,7 +248,7 @@ impl PricingSnapshot {
         provider: &str,
         model: &str,
     ) -> Option<(String, LiteLLMModelInfo)> {
-        self.get_model_info_for_provider_at(provider, model, Utc::now())
+        self.get_model_info_for_provider_at(provider, model, self.pricing_time)
     }
 
     pub(crate) fn get_model_info_for_provider_at(
@@ -259,14 +259,13 @@ impl PricingSnapshot {
     ) -> Option<(String, LiteLLMModelInfo)> {
         let (resolved_model, model_info) =
             resolve_model_info_for_provider(&self.data, provider, model)?;
-        let effective = super::google::effective_model_info_at(
-            provider,
-            &resolved_model,
-            &model_info,
-            pricing_time,
-        )
-        .into_owned();
-        Some((resolved_model, effective))
+        match effective_model_info_at(provider, &resolved_model, &model_info, pricing_time) {
+            Ok(effective) => Some((resolved_model, effective)),
+            Err(error) => {
+                tracing::error!("refusing to price '{provider}'/'{model}': {error}");
+                None
+            }
+        }
     }
 
     pub(crate) fn calculate_loaded_usage_cost_for_provider(
@@ -275,7 +274,7 @@ impl PricingSnapshot {
         model: &str,
         usage: &PricingUsage,
     ) -> Result<PricingCostBreakdown> {
-        self.calculate_loaded_usage_cost_for_provider_at(provider, model, usage, Utc::now())
+        self.calculate_loaded_usage_cost(provider, model, usage, self.pricing_time, Utc::now())
     }
 
     pub(crate) fn calculate_loaded_usage_cost_for_provider_at(
@@ -285,15 +284,28 @@ impl PricingSnapshot {
         usage: &PricingUsage,
         pricing_time: DateTime<Utc>,
     ) -> Result<PricingCostBreakdown> {
+        self.calculate_loaded_usage_cost(provider, model, usage, pricing_time, pricing_time)
+    }
+
+    /// Dated price changes follow the request time; peak windows follow the
+    /// settlement time.
+    fn calculate_loaded_usage_cost(
+        &self,
+        provider: &str,
+        model: &str,
+        usage: &PricingUsage,
+        request_time: DateTime<Utc>,
+        settlement_time: DateTime<Utc>,
+    ) -> Result<PricingCostBreakdown> {
         let (resolved_model, model_info) = self
-            .get_model_info_for_provider_at(provider, model, pricing_time)
+            .get_model_info_for_provider_at(provider, model, request_time)
             .ok_or_else(|| model_not_found(provider, model))?;
         super::usage_cost::calculate_usage_cost_with_pricing_at(
             provider,
             &resolved_model,
             &model_info,
             usage,
-            pricing_time,
+            settlement_time,
         )
     }
 
@@ -303,9 +315,17 @@ impl PricingSnapshot {
         model: &str,
         usage: &PricingUsage,
     ) -> Result<PricingCostBreakdown> {
-        let pricing_time = Utc::now();
-        match self.calculate_loaded_usage_cost_for_provider_at(provider, model, usage, pricing_time)
-        {
+        let settlement_time = Utc::now();
+        let calculate = |usage: &PricingUsage| {
+            self.calculate_loaded_usage_cost(
+                provider,
+                model,
+                usage,
+                self.pricing_time,
+                settlement_time,
+            )
+        };
+        match calculate(usage) {
             Ok(breakdown) => Ok(breakdown),
             Err(error) => {
                 if usage.billing_mode == super::types::PricingBillingMode::Batch {
@@ -314,12 +334,7 @@ impl PricingSnapshot {
                 let Some(text_usage) = text_only_usage_for_modal_settlement(usage) else {
                     return Err(error);
                 };
-                match self.calculate_loaded_usage_cost_for_provider_at(
-                    provider,
-                    model,
-                    &text_usage,
-                    pricing_time,
-                ) {
+                match calculate(&text_usage) {
                     Ok(mut breakdown) => {
                         tracing::error!(
                             "modal cost calculation failed for '{provider}'/'{model}': {error}; \
@@ -385,6 +400,26 @@ impl PricingSnapshot {
             currency: full.currency,
         })
     }
+}
+
+/// Apply the price changes in force at `pricing_time` to a resolved catalog row.
+pub(super) fn effective_model_info_at(
+    provider: &str,
+    resolved_model: &str,
+    model_info: &LiteLLMModelInfo,
+    pricing_time: DateTime<Utc>,
+) -> Result<LiteLLMModelInfo> {
+    let scheduled =
+        crate::core::pricing::scheduled::scheduled_model_info_at(model_info, pricing_time)
+            .map_err(|message| {
+                GatewayError::Config(format!(
+                    "Invalid scheduled pricing for model {resolved_model}: {message}"
+                ))
+            })?;
+    Ok(
+        super::google::effective_model_info_at(provider, resolved_model, &scheduled, pricing_time)
+            .into_owned(),
+    )
 }
 
 fn resolve_model_info_for_provider(

@@ -26,6 +26,7 @@ from urllib.request import urlopen
 
 from model_catalog_authority import build_catalog_authority
 from pricing_tiers import normalize_tiered_pricing
+from scheduled_pricing import keep_upstream_schedules, validate_scheduled_pricing
 
 
 DEFAULT_SOURCE_COMMIT = "a5fef4b4e68963640c3062d464509129ec8863c6"
@@ -61,10 +62,15 @@ GPT_PRO_TIER_FIELDS = (
     "output_cost_per_token_above_272k_tokens",
     "cache_read_input_token_cost_above_272k_tokens",
 )
-GEMINI_BATCH_RATES = {
+GEMINI_FLASH_PROMO_RATES = {
+    "input_cost_per_token": 0.00000075,
+    "output_cost_per_token": 0.00000375,
+    "cache_read_input_token_cost": 0.000000075,
     "input_cost_per_token_batches": 0.000000375,
     "output_cost_per_token_batches": 0.000001875,
     "cache_read_input_token_cost_batches": 0.0000000375,
+    "pricing_valid_through": "2026-12-31",
+    "source": GEMINI_SOURCE,
 }
 GEMINI_PROMO_VALID_THROUGH = date(2026, 12, 31)
 GEMINI_PROMO_MODELS = frozenset(
@@ -139,38 +145,10 @@ OFFICIAL_OVERRIDE_PATCHES: dict[str, dict[str, Any]] = {
         "output_cost_per_token": 0.000010,
         "source": COHERE_SOURCE,
     },
-    "gemini-3.6-flash": {
-        "input_cost_per_token": 0.00000075,
-        "output_cost_per_token": 0.00000375,
-        "cache_read_input_token_cost": 0.000000075,
-        **GEMINI_BATCH_RATES,
-        "pricing_valid_through": "2026-12-31",
-        "source": GEMINI_SOURCE,
-    },
-    "gemini-3.7-flash": {
-        "input_cost_per_token": 0.00000075,
-        "output_cost_per_token": 0.00000375,
-        "cache_read_input_token_cost": 0.000000075,
-        **GEMINI_BATCH_RATES,
-        "pricing_valid_through": "2026-12-31",
-        "source": GEMINI_SOURCE,
-    },
-    "gemini/gemini-3.6-flash": {
-        "input_cost_per_token": 0.00000075,
-        "output_cost_per_token": 0.00000375,
-        "cache_read_input_token_cost": 0.000000075,
-        **GEMINI_BATCH_RATES,
-        "pricing_valid_through": "2026-12-31",
-        "source": GEMINI_SOURCE,
-    },
-    "gemini/gemini-3.7-flash": {
-        "input_cost_per_token": 0.00000075,
-        "output_cost_per_token": 0.00000375,
-        "cache_read_input_token_cost": 0.000000075,
-        **GEMINI_BATCH_RATES,
-        "pricing_valid_through": "2026-12-31",
-        "source": GEMINI_SOURCE,
-    },
+    "gemini-3.6-flash": GEMINI_FLASH_PROMO_RATES,
+    "gemini-3.7-flash": GEMINI_FLASH_PROMO_RATES,
+    "gemini/gemini-3.6-flash": GEMINI_FLASH_PROMO_RATES,
+    "gemini/gemini-3.7-flash": GEMINI_FLASH_PROMO_RATES,
     "gpt-5.5-pro": {
         "input_cost_per_token": 0.000030,
         "output_cost_per_token": 0.000180,
@@ -560,6 +538,7 @@ def validate_entries(entries: dict[str, dict[str, Any]], min_models: int) -> Non
         time_of_use = entry.get("time_of_use_pricing")
         if time_of_use is not None:
             validate_time_of_use_pricing(key, entry, time_of_use)
+        validate_scheduled_pricing(key, entry)
 
 
 def validate_time_of_use_pricing(
@@ -706,8 +685,11 @@ def apply_official_overrides(
     as_of_date = as_of_date or datetime.now(timezone.utc).date()
     patched = {model: dict(entry) for model, entry in overlay_entries.items()}
     for model, patch in OFFICIAL_OVERRIDE_PATCHES.items():
+        # Upstream keeps the promotional base rates while it schedules the standard ones.
         promo_expired = (
-            model in GEMINI_PROMO_MODELS and as_of_date > GEMINI_PROMO_VALID_THROUGH
+            model in GEMINI_PROMO_MODELS
+            and as_of_date > GEMINI_PROMO_VALID_THROUGH
+            and "scheduled_pricing" not in source_entries.get(model, {})
         )
         overlay = patched.get(model)
         overlay_has_promo_signature = overlay is not None and all(
@@ -740,6 +722,7 @@ def apply_official_overrides(
             **entry.get("provider_specific_entry", {}), "us": 1.1,
         }
         patched[model] = entry
+    keep_upstream_schedules(patched, source_entries)
     return patched
 
 

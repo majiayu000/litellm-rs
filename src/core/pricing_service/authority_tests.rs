@@ -89,8 +89,8 @@ fn gemini_flash_runtime_pricing_switches_at_the_exact_utc_boundary() {
 
     let service = PricingService::with_embedded_default()
         .unwrap_or_else(|error| panic!("embedded pricing should load: {error}"));
-    let promotional_time = Utc.with_ymd_and_hms(2026, 12, 31, 23, 59, 59).unwrap();
-    let standard_time = Utc.with_ymd_and_hms(2027, 1, 1, 0, 0, 0).unwrap();
+    let promotional_time = Utc.with_ymd_and_hms(2027, 1, 1, 7, 59, 59).unwrap();
+    let standard_time = Utc.with_ymd_and_hms(2027, 1, 1, 8, 0, 0).unwrap();
     let usage = PricingUsage {
         prompt_tokens: 1_000,
         completion_tokens: 1_000,
@@ -145,7 +145,7 @@ fn gemini_flash_schedule_preserves_explicit_custom_pricing() {
     );
     service.add_custom_model("gemini-3.7-flash".to_string(), custom);
 
-    let after_cutoff = Utc.with_ymd_and_hms(2027, 1, 1, 0, 0, 1).unwrap();
+    let after_cutoff = Utc.with_ymd_and_hms(2027, 1, 1, 8, 0, 1).unwrap();
     let (_, pricing) = service
         .get_model_info_for_provider_at("gemini", "gemini-3.7-flash", after_cutoff)
         .expect("custom Gemini pricing should resolve");

@@ -81,8 +81,8 @@ fn test_generic_cost_per_token_unsupported_provider() {
 fn gemini_pricing_lookup_honors_the_explicit_utc_boundary() {
     use chrono::{TimeZone, Utc};
 
-    let before = Utc.with_ymd_and_hms(2026, 12, 31, 23, 59, 59).unwrap();
-    let at = Utc.with_ymd_and_hms(2027, 1, 1, 0, 0, 0).unwrap();
+    let before = Utc.with_ymd_and_hms(2027, 1, 1, 7, 59, 59).unwrap();
+    let at = Utc.with_ymd_and_hms(2027, 1, 1, 8, 0, 0).unwrap();
 
     let promotional = get_model_pricing_at("gemini-3.7-flash", "gemini", before)
         .expect("promotional pricing should resolve");

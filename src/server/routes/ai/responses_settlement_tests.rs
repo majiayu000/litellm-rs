@@ -583,3 +583,20 @@ async fn http_created_background_response_recovers_after_creator_runtime_stops()
     drop(second);
     upstream_handle.stop(false).await;
 }
+
+#[test]
+fn frozen_price_ignores_a_price_change_after_the_request() {
+    let info = json!({
+        "litellm_provider": "openai",
+        "input_cost_per_token": 0.0001,
+        "output_cost_per_token": 0.0002,
+        "scheduled_pricing": [
+            {"effective_at": "2020-01-01T00:00:00Z", "input_cost_per_token": 1.0}
+        ],
+    });
+    let mut row = row("frozen", None);
+    row.pricing_json = json!([["openai", "gpt-4o-mini"], info]).to_string();
+    let usage = crate::core::types::responses::Usage::new(1_000, 1_000);
+    let cost = frozen_cost(&row, &usage).unwrap().unwrap();
+    assert!((cost - 0.3).abs() < 1e-12, "{cost}");
+}

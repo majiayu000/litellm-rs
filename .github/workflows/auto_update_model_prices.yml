@@ -40,7 +40,9 @@ jobs:
           echo "source_url=${source_url}" >> "${GITHUB_OUTPUT}"
 
       - name: Test pricing sync contract
-        run: python3 -m unittest discover -s scripts/test -p 'test_sync_litellm_pricing.py'
+        run: |
+          python3 -m unittest discover -s scripts/test -p 'test_sync_litellm_pricing.py'
+          python3 -m unittest discover -s scripts/test -p 'test_scheduled_pricing.py'
 
       - name: Refresh runtime pricing catalog
         run: |
@@ -55,6 +57,7 @@ jobs:
             --source-url "${{ steps.upstream.outputs.source_url }}" \
             --check
           python3 -m unittest discover -s scripts/test -p 'test_sync_litellm_pricing.py'
+          python3 -m unittest discover -s scripts/test -p 'test_scheduled_pricing.py'
 
       - name: Check for changes
         id: check_changes

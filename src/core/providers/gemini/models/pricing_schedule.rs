@@ -1,11 +1,24 @@
+use std::sync::LazyLock;
+
 use chrono::{DateTime, Utc};
 
 use super::{GeminiModelFamily, GeminiModelRegistry, GoogleGeminiApiSurface, ModelInfo};
+use crate::core::pricing::{get_pricing_db, scheduled::first_price_change};
 
-const FLASH_STANDARD_PRICING_START_UTC: i64 = 1_798_761_600;
+/// The pricing catalog owns the date on which Flash leaves its promotional rates.
+static FLASH_STANDARD_PRICING_START: LazyLock<Option<DateTime<Utc>>> = LazyLock::new(|| {
+    get_pricing_db()
+        .get_model_info("gemini/gemini-3.8-flash")
+        .map_or(Ok(None), first_price_change)
+        .unwrap_or_else(|error| {
+            tracing::error!(%error, "Gemini Flash price schedule is unavailable");
+            None
+        })
+});
 
+/// A catalog row without a pending change already carries the standard rates.
 pub(crate) fn flash_uses_standard_pricing_at(now: DateTime<Utc>) -> bool {
-    now.timestamp() >= FLASH_STANDARD_PRICING_START_UTC
+    FLASH_STANDARD_PRICING_START.is_none_or(|start| now >= start)
 }
 
 impl GeminiModelRegistry {

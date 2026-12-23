@@ -8,6 +8,7 @@ use std::path::Path;
 use std::sync::LazyLock;
 use tracing::{error, warn};
 
+pub(crate) mod scheduled;
 pub(crate) mod tiers;
 pub(crate) mod time_of_use;
 
@@ -275,6 +276,19 @@ impl PricingDatabase {
         at: DateTime<Utc>,
     ) -> f64 {
         let mut cost = 0.0;
+        let pricing = match scheduled::scheduled_model_info_at(pricing, at) {
+            Ok(pricing) => pricing,
+            Err(message) => {
+                error!(
+                    provider = %pricing.litellm_provider,
+                    mode = %pricing.mode,
+                    error = %message,
+                    "invalid scheduled pricing; refusing to calculate a cost"
+                );
+                return 0.0;
+            }
+        };
+        let pricing = pricing.as_ref();
 
         if requires_bidirectional_database_token_pricing(pricing)
             && (pricing.input_cost_per_token.is_none() || pricing.output_cost_per_token.is_none())
@@ -332,7 +346,7 @@ impl PricingDatabase {
         cost
     }
 
-    /// Get raw LiteLLM model information for a model.
+    /// Get raw LiteLLM model information for a model, before any scheduled price change.
     pub fn get_model_info(&self, model: &str) -> Option<&ModelPricing> {
         self.models.get(model)
     }
@@ -371,6 +385,10 @@ impl PricingDatabase {
         use crate::core::types::model::ModelInfo;
 
         let pricing = self.get_model_info(model_id)?;
+        let pricing = scheduled::scheduled_model_info_at(pricing, Utc::now())
+            .inspect_err(|error| error!(model = %model_id, %error, "invalid scheduled pricing"))
+            .ok()?;
+        let pricing = pricing.as_ref();
 
         Some(ModelInfo {
             id: model_id.to_string(),
@@ -750,11 +768,13 @@ pub fn parse_litellm_pricing_json(
         .map(|(key, value)| serde_json::from_value(value).map(|pricing| (key, pricing)))
         .collect::<Result<_, _>>()?;
     for (model, info) in &models {
-        time_of_use::validate_time_of_use_pricing(info).map_err(|message| {
-            <serde_json::Error as serde::de::Error>::custom(format!(
-                "invalid pricing for model {model}: {message}"
-            ))
-        })?;
+        time_of_use::validate_time_of_use_pricing(info)
+            .and_then(|()| scheduled::validate_scheduled_pricing(info))
+            .map_err(|message| {
+                <serde_json::Error as serde::de::Error>::custom(format!(
+                    "invalid pricing for model {model}: {message}"
+                ))
+            })?;
     }
     Ok(models)
 }

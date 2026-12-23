@@ -195,12 +195,14 @@ pub(super) async fn reserve_gemini_budget(
     request: &Value,
 ) -> Result<Option<UnifiedBudgetReservation>, GatewayError> {
     let usage = estimated_gemini_request_usage(request);
-    let estimate = match pricing.estimate_loaded_completion_cost_for_provider(
-        &provider.pricing_provider,
-        &provider.model,
-        usage.prompt_tokens,
-        Some(usage.completion_tokens),
-    ) {
+    let estimate = match pricing
+        .snapshot_at(provider.requested_at)
+        .estimate_loaded_completion_cost_for_provider(
+            &provider.pricing_provider,
+            &provider.model,
+            usage.prompt_tokens,
+            Some(usage.completion_tokens),
+        ) {
         Ok(estimate) => estimate,
         Err(error) => {
             return super::super::spend::reserve_unpriced_usage_budget(
@@ -240,6 +242,7 @@ async fn record_gemini_usage(
     super::super::execution::completion::observe_usage(u64::from(usage.total_tokens));
     let cost = match spend_state
         .pricing
+        .snapshot_at(provider.requested_at)
         .calculate_loaded_usage_cost_for_provider(
             &provider.pricing_provider,
             &provider.model,
@@ -735,5 +738,54 @@ mod tests {
         assert_native_no_usage_case(None, None, true).await;
         assert_native_no_usage_case(Some(0.4), Some(0.2), false).await;
         assert_native_no_usage_case(None, Some(0.2), false).await;
+    }
+
+    #[tokio::test]
+    async fn reservation_and_settlement_use_the_prices_of_the_request_time() {
+        let pricing = PricingService::with_embedded_default().expect("pricing");
+        let pricing_config = GatewayPricingConfig::default();
+        let key_manager = KeyManager::new(InMemoryKeyRepository::new());
+        let request = serde_json::json!({"generationConfig": {"maxOutputTokens": 1000}});
+
+        let mut reserved = Vec::new();
+        for (requested_at, expected) in [
+            ("2027-01-01T07:59:59Z", 0.0045),
+            ("2027-01-01T08:00:00Z", 0.009),
+        ] {
+            let mut provider = test_gemini_route_provider("gemini", "gemini", "gemini-3.7-flash");
+            provider.requested_at = requested_at.parse().expect("timestamp");
+            let budget_limits = UnifiedBudgetLimits::new();
+            budget_limits.providers.set_provider_limit(
+                &provider.provider_name,
+                ProviderLimitConfig::new(10.0, ResetPeriod::Monthly),
+            );
+            let reservation = reserve_gemini_budget(
+                &pricing,
+                &pricing_config,
+                &budget_limits,
+                &provider,
+                &request,
+            )
+            .await
+            .expect("reservation");
+            reserved.push(reservation.as_ref().expect("priced").reserved_amount());
+            let state = GeminiSpendState {
+                pricing: &pricing,
+                pricing_config: &pricing_config,
+                budget_limits: &budget_limits,
+                key_manager: &key_manager,
+                api_key_id: None,
+            };
+            let usage = GeminiStreamUsage::Valid(PricingUsage::new(1_000, 1_000));
+            settle_gemini_stream_spend(&state, &provider, usage, reservation, None, true).await;
+
+            let spend = budget_limits
+                .providers
+                .get_provider_usage(&provider.provider_name)
+                .expect("provider usage")
+                .current_spend;
+            assert!((spend - expected).abs() < 1e-12, "{requested_at}: {spend}");
+        }
+        assert!((reserved[1] - reserved[0] * 2.0).abs() < 1e-12);
     }
 }

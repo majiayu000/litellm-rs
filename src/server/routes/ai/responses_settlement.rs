@@ -2,6 +2,7 @@
 use super::responses_native::{lifecycle, response_usage};
 use super::spend::RequestPricing;
 use crate::core::budget::{ResponseBudgetLeases, UnifiedBudgetReservation};
+use crate::core::pricing::scheduled::SCHEDULED_PRICING_KEY;
 use crate::core::pricing_service::{LiteLLMModelInfo, PricingService, PricingUsage};
 use crate::core::providers::base::HttpMethod;
 use crate::core::types::context::RequestContext;
@@ -107,9 +108,12 @@ pub(super) async fn submit_usage(
 fn frozen_cost(row: &Model, usage: &crate::core::types::responses::Usage) -> Result<Option<f64>> {
     let frozen: Option<((String, String), LiteLLMModelInfo)> =
         serde_json::from_str(&row.pricing_json)?;
-    let Some(((provider, model), info)) = frozen else {
+    let Some(((provider, model), mut info)) = frozen else {
         return Ok(None);
     };
+    // The row holds the prices in force when the response was requested, so a
+    // price change announced for later must not reach it.
+    info.extra.remove(SCHEDULED_PRICING_KEY);
     let pricing = PricingService::new(None);
     pricing.add_custom_model(model.clone(), info);
     Ok(Some(

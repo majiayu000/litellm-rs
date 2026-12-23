@@ -5,8 +5,10 @@ use super::types::{
     PricingStatistics, PricingUpdateEvent,
 };
 use crate::core::http::outbound::default_outbound_client;
+use crate::core::pricing::scheduled::scheduled_model_info_at;
 use crate::utils::error::gateway_error::{GatewayError, Result};
 use arc_swap::ArcSwap;
+use chrono::{DateTime, Utc};
 use parking_lot::Mutex;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -73,6 +75,17 @@ pub struct PricingService {
     pub(super) event_sender: broadcast::Sender<PricingUpdateEvent>,
 }
 
+/// Clone-cheap immutable view of one atomically published pricing generation.
+///
+/// A request keeps this value for its whole attempt so refreshes cannot change
+/// the rates between reservation and settlement. Announced price changes are
+/// resolved at `pricing_time` for the same reason.
+#[derive(Debug, Clone)]
+pub(crate) struct PricingSnapshot {
+    pub(super) data: Arc<PricingData>,
+    pub(super) pricing_time: DateTime<Utc>,
+}
+
 impl PricingService {
     /// Create a new pricing service
     pub fn new(pricing_url: Option<String>) -> Self {
@@ -99,16 +112,22 @@ impl PricingService {
             && self.pricing_data.load().models.is_empty()
     }
 
-    /// Get model information
+    /// Get the raw catalog row, before any scheduled price change.
     pub fn get_model_info(&self, model: &str) -> Option<LiteLLMModelInfo> {
         let data = self.pricing_data.load();
         data.models.get(model).cloned()
     }
 
     /// Pin the currently published pricing generation without taking a writer lock.
-    pub(crate) fn snapshot(&self) -> super::types::PricingSnapshot {
-        super::types::PricingSnapshot {
+    pub(crate) fn snapshot(&self) -> PricingSnapshot {
+        self.snapshot_at(Utc::now())
+    }
+
+    /// Pin the published generation for a request that started at `pricing_time`.
+    pub(crate) fn snapshot_at(&self, pricing_time: DateTime<Utc>) -> PricingSnapshot {
+        PricingSnapshot {
             data: self.pricing_data.load_full(),
+            pricing_time,
         }
     }
 
@@ -191,6 +210,7 @@ impl PricingService {
     /// Get cost per token for a model
     pub fn get_cost_per_token(&self, model: &str) -> Option<(f64, f64)> {
         let model_info = self.get_model_info(model)?;
+        let model_info = scheduled_model_info_at(&model_info, Utc::now()).ok()?;
         Some((
             model_info.input_cost_per_token?,
             model_info.output_cost_per_token?,
@@ -269,11 +289,15 @@ impl PricingService {
         let mut provider_stats = HashMap::new();
         let mut cost_ranges = HashMap::new();
 
+        let now = Utc::now();
         for (_, model_info) in data.models.iter() {
             let provider = &model_info.litellm_provider;
             *provider_stats.entry(provider.clone()).or_insert(0) += 1;
 
             // Track cost ranges
+            let Ok(model_info) = scheduled_model_info_at(model_info, now) else {
+                continue;
+            };
             if let (Some(input_cost), Some(output_cost)) = (
                 model_info.input_cost_per_token,
                 model_info.output_cost_per_token,
