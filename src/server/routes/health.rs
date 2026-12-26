@@ -60,7 +60,10 @@ pub fn configure_routes(cfg: &mut web::ServiceConfig) {
     cfg.service(
         web::scope("/health")
             .route("", web::get().to(health_check))
+            .route("/liveness", web::get().to(health_check))
+            .route("/liveliness", web::get().to(health_check))
             .route("/ready", web::get().to(readiness_check))
+            .route("/readiness", web::get().to(readiness_check))
             .route("/detailed", web::get().to(detailed_health_check)),
     )
     .route("/status", web::get().to(system_status))
