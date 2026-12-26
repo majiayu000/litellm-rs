@@ -15,7 +15,10 @@ use crate::core::types::{
     context::RequestContext,
     message::MessageContent,
     message::MessageRole,
-    responses::{ChatChoice, ChatChunk, ChatDelta, ChatResponse, ChatStreamChoice, FinishReason},
+    responses::{
+        ChatChoice, ChatChunk, ChatDelta, ChatResponse, ChatStreamChoice, CompletionTokensDetails,
+        FinishReason,
+    },
 };
 
 use super::client::AzureClient;
@@ -385,9 +388,26 @@ impl AzureChatHandler {
             })
             .collect();
 
-        let usage = response
-            .get("usage")
-            .and_then(crate::core::providers::shared::strict_openai_chat_usage);
+        let usage = response.get("usage").and_then(|raw| {
+            let mut usage = crate::core::providers::shared::strict_openai_chat_usage(raw)?;
+            // Reasoning tokens are a subset of completion tokens, not additional
+            // usage. Invalid optional metadata must not erase trusted token totals.
+            // A representable u32 is within the raw count if and only if it is
+            // within the normalized (possibly saturated) completion count.
+            if let Some(reasoning_tokens) = raw
+                .get("completion_tokens_details")
+                .and_then(|details| details.get("reasoning_tokens"))
+                .and_then(Value::as_u64)
+                .and_then(|count| u32::try_from(count).ok())
+                .filter(|&count| count <= usage.completion_tokens)
+            {
+                usage.completion_tokens_details = Some(CompletionTokensDetails {
+                    reasoning_tokens: Some(reasoning_tokens),
+                    audio_tokens: None,
+                });
+            }
+            Some(usage)
+        });
 
         let timestamp = response["created"].as_i64().unwrap_or_else(|| {
             SystemTime::now()
