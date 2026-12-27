@@ -45,6 +45,9 @@ mod tests;
 #[cfg(test)]
 mod http_capacity_tests;
 
+#[cfg(all(test, feature = "sqlite"))]
+mod http_health_alias_tests;
+
 #[cfg(test)]
 pub(crate) async fn test_admin_token(state: &state::AppState) -> String {
     use crate::core::models::user::types::{User, UserRole, UserStatus};

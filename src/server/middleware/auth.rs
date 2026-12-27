@@ -30,7 +30,7 @@ use tracing::{debug, error, warn};
 pub struct AuthMiddleware;
 
 fn bypasses_header_auth(path: &str, auth_method: &AuthMethod) -> bool {
-    if path == "/health/ready" {
+    if matches!(path, "/health/ready" | "/health/readiness") {
         return matches!(auth_method, AuthMethod::None);
     }
     is_public_route(path) || path == "/auth/refresh"

@@ -92,7 +92,10 @@ fn get_header_value(headers: &HeaderMap, header_name: &str) -> Option<String> {
 pub fn is_public_route(path: &str) -> bool {
     const PUBLIC_ROUTES: &[&str] = &[
         "/health",
+        "/health/liveness",
+        "/health/liveliness",
         "/health/ready",
+        "/health/readiness",
         "/auth/login",
         "/auth/login/callback",
         "/auth/register",
