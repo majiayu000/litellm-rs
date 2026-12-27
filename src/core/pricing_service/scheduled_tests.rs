@@ -2,8 +2,6 @@ use super::{LiteLLMModelInfo, PricingService, PricingUsage};
 use chrono::{DateTime, TimeZone, Utc};
 use serde_json::json;
 
-const FLUX: &str = "fal_ai/blackforestlabs/flux-3.1/text-to-video";
-
 fn utc(year: i32, month: u32, day: u32, hour: u32, minute: u32, second: u32) -> DateTime<Utc> {
     Utc.with_ymd_and_hms(year, month, day, hour, minute, second)
         .unwrap()
@@ -25,30 +23,44 @@ fn scheduled_row() -> LiteLLMModelInfo {
 }
 
 #[test]
-fn embedded_catalog_applies_each_step_of_a_schedule() {
-    let service = PricingService::with_embedded_default().unwrap();
-    let base = service.get_model_info(FLUX).unwrap();
-    let steps = base.extra["scheduled_pricing"].as_array().unwrap();
-    assert_eq!(steps.len(), 2);
+fn provider_lookup_applies_each_step_of_a_video_schedule() {
+    // Upstream folds expired promotions into the base rate on catalog refresh.
+    // Pin both transitions here and check the live catalog separately below.
+    let rates = [
+        ("output_cost_per_second", [0.06, 0.09, 0.12]),
+        ("output_cost_per_second_720p", [0.06, 0.09, 0.12]),
+        ("output_cost_per_second_1080p", [0.11, 0.165, 0.22]),
+        ("output_cost_per_second_2k", [0.14, 0.21, 0.28]),
+        ("output_cost_per_second_4k", [0.205, 0.3075, 0.41]),
+    ];
+    let mut row = json!({
+        "litellm_provider": "fal_ai",
+        "mode": "video_generation",
+        "scheduled_pricing": [
+            {"effective_at": "2026-12-23T08:00:00Z"},
+            {"effective_at": "2027-01-06T08:00:00Z"},
+        ],
+    });
+    for (key, [base, first, second]) in rates {
+        row[key] = json!(base);
+        row["scheduled_pricing"][0][key] = json!(first);
+        row["scheduled_pricing"][1][key] = json!(second);
+    }
+    let service = PricingService::new(None);
+    let model = "fal_ai/test-video";
+    service.add_custom_model(model.into(), serde_json::from_value(row).unwrap());
 
-    for (time, prices) in [
-        (utc(2026, 12, 23, 7, 59, 59), None),
-        (utc(2026, 12, 23, 8, 0, 0), Some(&steps[0])),
-        (utc(2027, 1, 6, 7, 59, 59), Some(&steps[0])),
-        (utc(2027, 1, 6, 8, 0, 0), Some(&steps[1])),
+    for (time, tier) in [
+        (utc(2026, 12, 23, 7, 59, 59), 0),
+        (utc(2026, 12, 23, 8, 0, 0), 1),
+        (utc(2027, 1, 6, 7, 59, 59), 1),
+        (utc(2027, 1, 6, 8, 0, 0), 2),
     ] {
         let (_, effective) = service
-            .get_model_info_for_provider_at("fal_ai", FLUX, time)
+            .get_model_info_for_provider_at("fal_ai", model, time)
             .unwrap();
-        for key in [
-            "output_cost_per_second",
-            "output_cost_per_second_720p",
-            "output_cost_per_second_1080p",
-            "output_cost_per_second_2k",
-            "output_cost_per_second_4k",
-        ] {
-            let expected = prices.map_or(&base.extra[key], |step| &step[key]);
-            assert_eq!(&effective.extra[key], expected, "{key} at {time}");
+        for (key, prices) in rates {
+            assert_eq!(effective.extra[key], json!(prices[tier]), "{key} at {time}");
         }
     }
 }
