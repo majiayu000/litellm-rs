@@ -63,7 +63,10 @@ pub fn euclidean_distance(a: &[f32], b: &[f32]) -> f32 {
 
     a.iter()
         .zip(b.iter())
-        .map(|(&x, &y)| (f64::from(x) - f64::from(y)).powi(2))
+        .map(|(&x, &y)| {
+            let diff = f64::from(x) - f64::from(y);
+            diff * diff
+        })
         .sum::<f64>()
         .sqrt() as f32
 }
