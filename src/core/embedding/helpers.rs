@@ -63,9 +63,9 @@ pub fn euclidean_distance(a: &[f32], b: &[f32]) -> f32 {
 
     a.iter()
         .zip(b.iter())
-        .map(|(x, y)| (x - y).powi(2))
-        .sum::<f32>()
-        .sqrt()
+        .map(|(&x, &y)| (f64::from(x) - f64::from(y)).powi(2))
+        .sum::<f64>()
+        .sqrt() as f32
 }
 
 /// Calculate dot product between two embedding vectors
@@ -173,6 +173,13 @@ mod tests {
         let b = vec![3.0, 4.0];
         let dist = euclidean_distance(&a, &b);
         assert!((dist - 5.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn euclidean_distance_preserves_finite_axis_lengths() {
+        for coordinate in [1e20_f32, -1e-30_f32, f32::MAX, f32::from_bits(1)] {
+            assert_eq!(euclidean_distance(&[coordinate], &[0.0]), coordinate.abs());
+        }
     }
 
     #[test]
