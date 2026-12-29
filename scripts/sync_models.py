@@ -83,12 +83,15 @@ def parse_model_info(model: Dict[str, Any]) -> Dict[str, Any]:
     architecture = model.get("architecture") or {}
     modality = architecture.get("modality") or ""
     inputs, separator, outputs = modality.partition("->")
+    # Legacy descriptors without an arrow applied to both directions.
+    if not separator:
+        outputs = inputs
     input_modalities = architecture.get("input_modalities")
     output_modalities = architecture.get("output_modalities")
     if input_modalities is None:
-        input_modalities = inputs.split("+") if separator else []
+        input_modalities = inputs.split("+")
     if output_modalities is None:
-        output_modalities = outputs.split("+") if separator else []
+        output_modalities = outputs.split("+")
     audio_input = "audio" in input_modalities
     audio_output = "audio" in output_modalities
 

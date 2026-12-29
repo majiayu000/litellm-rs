@@ -22,6 +22,10 @@ class ModelAudioCapabilitiesTests(unittest.TestCase):
             ({"input_modalities": ["text"], "output_modalities": ["audio"]}, False, True),
             ({"modality": "audio->audio", "input_modalities": []}, False, True),
             ({"modality": "audio->audio", "output_modalities": []}, True, False),
+            ({"modality": "text+audio"}, True, True),
+            ({"modality": "text+audio", "output_modalities": []}, True, False),
+            ({"modality": "text+audio", "input_modalities": []}, False, True),
+            ({"modality": "audiobook"}, False, False),
             ({}, False, False),
         ]
         for architecture, audio_input, audio_output in cases:
