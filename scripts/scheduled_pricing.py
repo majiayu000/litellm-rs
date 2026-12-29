@@ -47,7 +47,9 @@ def _is_instant(value: Any) -> bool:
     if not isinstance(value, str) or not EFFECTIVE_AT.fullmatch(value):
         return False
     try:
-        datetime.fromisoformat(value.replace("Z", "+00:00"))
+        # The regex checks fractions and offsets. Older Python versions
+        # only accept specific fractional lengths, so parse the calendar part.
+        datetime.fromisoformat(value[:19])
     except ValueError:
         return False
     return True
