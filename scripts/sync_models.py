@@ -80,7 +80,20 @@ def parse_model_info(model: Dict[str, Any]) -> Dict[str, Any]:
     name = parts[1] if len(parts) > 1 else model_id
 
     pricing = model.get("pricing", {})
-    architecture = model.get("architecture", {})
+    architecture = model.get("architecture") or {}
+    modality = architecture.get("modality") or ""
+    inputs, separator, outputs = modality.partition("->")
+    # Legacy descriptors without an arrow applied to both directions.
+    if not separator:
+        outputs = inputs
+    input_modalities = architecture.get("input_modalities")
+    output_modalities = architecture.get("output_modalities")
+    if input_modalities is None:
+        input_modalities = inputs.split("+")
+    if output_modalities is None:
+        output_modalities = outputs.split("+")
+    audio_input = "audio" in input_modalities
+    audio_output = "audio" in output_modalities
 
     return {
         "id": model_id,
@@ -91,8 +104,10 @@ def parse_model_info(model: Dict[str, Any]) -> Dict[str, Any]:
         "input_cost_per_million": float(pricing.get("prompt", 0)) * 1_000_000,
         "output_cost_per_million": float(pricing.get("completion", 0)) * 1_000_000,
         "supports_tools": "tools" in model.get("supported_parameters", []),
-        "supports_vision": "image" in architecture.get("modality", ""),
-        "supports_audio": "audio" in architecture.get("modality", ""),
+        "supports_vision": "image" in modality,
+        "supports_audio": audio_input or audio_output,
+        "supports_audio_input": audio_input,
+        "supports_audio_output": audio_output,
         "created": model.get("created"),
     }
 
@@ -175,8 +190,9 @@ def convert_to_litellm_format(model: Dict[str, Any]) -> Dict[str, Any]:
         result["supports_function_calling"] = True
     if model["supports_vision"]:
         result["supports_vision"] = True
-    if model["supports_audio"]:
+    if model["supports_audio_input"]:
         result["supports_audio_input"] = True
+    if model["supports_audio_output"]:
         result["supports_audio_output"] = True
 
     return result
