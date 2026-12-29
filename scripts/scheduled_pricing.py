@@ -24,7 +24,8 @@ PRICE_KEY = re.compile(
     re.ASCII,
 )
 EFFECTIVE_AT = re.compile(
-    r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})", re.ASCII
+    r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)",
+    re.ASCII,
 )
 SEARCH_BLOCKS = ("search_context_cost_per_query", "web_search_tool_cost_per_query")
 SEARCH_SIZES = frozenset(f"search_context_size_{size}" for size in ("low", "medium", "high"))
@@ -46,7 +47,9 @@ def _is_instant(value: Any) -> bool:
     if not isinstance(value, str) or not EFFECTIVE_AT.fullmatch(value):
         return False
     try:
-        datetime.fromisoformat(value.replace("Z", "+00:00"))
+        # The regex checks fractions and offsets. Older Python versions
+        # only accept specific fractional lengths, so parse the calendar part.
+        datetime.fromisoformat(value[:19])
     except ValueError:
         return False
     return True
