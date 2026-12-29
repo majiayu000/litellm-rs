@@ -35,6 +35,26 @@ class ScheduledPricingTests(unittest.TestCase):
         sync.validate_entries({"model": row}, 1)
         sync.validate_entries({"model": {"litellm_provider": "test"}}, 1)
 
+    def test_fractional_instants_and_offset_ranges(self) -> None:
+        for timestamp, valid in (
+            ("2027-01-01T08:00:00Z", True),
+            ("2027-01-01T08:00:00.125Z", True),
+            ("2027-01-01T08:00:00.123456789-05:30", True),
+            ("2027-01-01T08:00:00+23:59", True),
+            ("2027-01-01T08:00:00+01:60", False),
+            ("2027-01-01T08:00:00-00:99", False),
+            ("2027-01-01T08:00:00+24:00", False),
+            ("2027-01-01T08:00:00.Z", False),
+        ):
+            with self.subTest(timestamp=timestamp):
+                row = priced_row({"effective_at": timestamp, "input_cost_per_token": 1.0})
+                if valid:
+                    sync.validate_entries({"model": row}, 1)
+                    self.assertEqual(row["scheduled_pricing"][0]["effective_at"], timestamp)
+                else:
+                    with self.assertRaisesRegex(SystemExit, "effective_at"):
+                        sync.validate_entries({"model": row}, 1)
+
     def test_rejects_malformed_schedules(self) -> None:
         def step(**fields: object) -> dict:
             return {"effective_at": EFFECTIVE_AT, "input_cost_per_token": 1.0, **fields}
